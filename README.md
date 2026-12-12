@@ -6,7 +6,7 @@ This study looks at whether neighbourhoods with more social housing (homes rente
 
 The study looks at **neighbourhoods, not individual people**. It describes patterns. It does not show what living in social housing does to a person's health.
 
-> **Start here: [`final_report.ipynb`](final_report.ipynb).** This notebook is the main documentation. It contains the full report (introduction, background, research questions, methods, findings, discussion and limitations, reflection, conclusion and references), along with code that loads every table and figure. [`final_report.html`](final_report.html) is the same report with the code hidden, for reading in a web browser.
+> **Start here: [`final_report.ipynb`](final_report.ipynb).** This notebook is the main documentation. It contains the full report (introduction, background, research questions, methods, feedback received and how it was used, findings, discussion and limitations, reflection, conclusion and references), along with code that loads every table and figure. [`final_report.html`](final_report.html) is the same report with the code hidden, for reading in a web browser.
 
 ## Main findings
 
@@ -96,9 +96,9 @@ python scripts/build_final_report.py         # 12. creates final_report.ipynb an
 - **Main result check.** Appendix B of the report recalculates the main RQ1 results for every city and checks that they match `results/rq1/rq1_coefficients.csv`. It also checks the main numbers typed in the report's text against the result files.
 - **Downloading the original data again (optional).** The files in `data/raw/` were downloaded once, on 28 November 2026, from the web addresses in [`data/sources.csv`](data/sources.csv). To download the New York census data again, run `python scripts/fetch_acs_nyc.py`. It downloads about 650 MB of national files and keeps about 1.5 MB. Data providers sometimes revise published figures, so a fresh download may differ slightly from the saved files.
 
-## What was measured (summary)
+## What was measured, including the confounding variables (summary)
 
-Every analysis asks how a **health measure** (where a higher number means worse health) changes with the **share of social housing**, while accounting for other factors in steps:
+Every analysis asks how a **health measure** (where a higher number means worse health) changes with the **share of social housing**, while accounting for other factors in steps. These are **confounding variables**: factors that affect both how much social housing an area has and its health, so they could make the two look linked when they are not. Report Section 4.3 explains why each one is included.
 - **Model 0:** no adjustment.
 - **Model 1:** adds age (% aged 65+, % children), % from an ethnic minority, % living alone, and population density (people per square kilometre).
 - **Model 2** (main model): also adds income and % with low income.

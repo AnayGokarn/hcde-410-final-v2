@@ -44,7 +44,7 @@ HCDE 410: Human-Centered Data Science (final project)<br>
 2. [Background and related work](#background)
 3. [Research questions and hypotheses](#rqs)
 4. [Methodology](#methods)
-   - 4.1 Study design · 4.2 Data · 4.3 What was measured · 4.4 Preparing the data · 4.5 How each question was analysed · 4.6 Ethical and human-centred choices · 4.7 How the study built on the plan
+   - 4.1 Study design · 4.2 Data · 4.3 What was measured · 4.4 Preparing the data · 4.5 How each question was analysed · 4.6 Ethical and human-centred choices · 4.7 How the study built on the plan · 4.8 Feedback and how I used it
 5. [Findings](#findings)
    - 5.1 RQ1: is social housing linked to health? · 5.2 Do neighbouring areas affect the results? · 5.3 Is the health data itself shaping the results? · 5.4 How solid is the London result? · 5.5 RQ2: change over time · 5.6 RQ3: clustered vs spread-out social housing
 6. [Discussion and implications](#discussion)
@@ -271,7 +271,7 @@ Every analysis has the same basic shape. It asks how a **health measure** change
 |---|---|---|---|
 | **Definition** | % of households renting from the council or a housing association | % of homes owned by non-profit housing corporations | public-housing apartments as a % of all homes |
 
-**Other factors, added step by step.**
+**Other factors (confounding variables), added step by step.** These are factors that could affect both how much social housing an area has and its health, and so could make the two look linked when they are not.
 
 | Step | Adds | Factors | Why |
 |---|---|---|---|
@@ -369,6 +369,16 @@ This report builds directly on my Final Project study plan (`proposal.ipynb`). T
 | Clustering analysis | **Done**, with extra measures | – |
 | Optional extra: bike-lane test in Amsterdam | **Not done** | Amsterdam's estimated exercise data cannot test it (Section 5.3). The cycling data are in the dataset for future work. |
 | Presentation: one main chart per question, results before and after adjustment shown together, estimated data labelled | **Done** (Figures 1–4) | – |
+
+### 4.8 Feedback and how I used it
+I received feedback at two points: a feedback session on my work in progress, and questions after my final presentation. The table shows each piece of feedback and what I did with it.
+
+| Feedback | Where it came from | What I did | Where to find it |
+|---|---|---|---|
+| **Add an overview of the confounding variables.** A confounding variable is a factor, such as income or age, that affects both how much social housing an area has and its health. It can make the two look linked when they are not. | Feedback session | **Done.** The report now lists every confounding variable in one table, grouped by the step at which it is added (Models 0–3), with the reason each one is included. The README has a short version, and every column is defined in `data/data_dictionary.csv`. | Section 4.3 ("Other factors, added step by step"); README, "What was measured"; Appendix D (glossary) |
+| **Explain how to run the study.** | Feedback session | **Done.** The README gives step-by-step instructions: setting up, rerunning only the report (under 1 minute), and rerunning everything from the original data in a fixed order of 12 steps, with how long each step takes. It also explains how to check that the results match. Appendix A of this report repeats the order of the scripts, and Appendix B rechecks the main results inside this notebook. | README, "How to rerun the study"; Appendices A and B |
+| **Maybe the higher concentration of social housing in London is what leads to worse health.** | Presentation | **Tested, using the RQ3 analysis.** If concentration were the cause, areas surrounded by other high-share areas, or inside clusters, should have worse health than their own share would predict. They did not. Neighbours' share added nothing (0.04, range [−0.01, 0.10]). Among high-share areas, health inside and outside clusters did not clearly differ. If anything, the link was weaker inside clusters. So there is no evidence that concentration *across neighbouring areas* drives London's result. One part of the idea cannot be tested here: concentration *within* an area (one large estate vs homes scattered through it), because London's areas are bigger than most estates. | Sections 5.6 and 6.4; future research in Section 6.5 |
+| **Analyse an additional city, since some results are inconclusive.** | Presentation | **Not done, because of time.** Finding, cleaning and matching the data for one city took a large part of the project. A new city would need the same work, plus its own survey check. I added it to future research. Section 5.3 shows that a new city would only help if it has **directly measured neighbourhood health data**. Amsterdam is inconclusive because its health numbers are model estimates, and another city with estimated data would run into the same problem. | Section 6.5 |
 """)
 
 # =========================================================================== 5 findings
@@ -690,6 +700,7 @@ Because the measures capture problems rather than benefits, the results should b
 - **Better direct health data.** Survey results for more and smaller areas would help Amsterdam and New York answer the adjusted question. So would estimates built *without* housing and related factors as inputs.
 - **Policy changes as natural experiments.** New York's transfers of public housing to private management, and London's estate redevelopments, happen at known dates. They could support stronger before-and-after studies.
 - **Tenants as partners.** Interviews and research done *with* tenants and tenant organisations could define what "health" and "good housing" mean to the people affected, and test whether official measures capture it.
+- **Another city.** As suggested after my presentation (Section 4.8), adding a city would test whether London's pattern is unusual. To help with the inconclusive results, it should be a city that publishes **directly measured** health data for small areas (for example, from a census or a large local survey), not model estimates.
 - **Remaining planned analyses:** the bike-lane test, other New York housing measures, and checks with larger areas.
 """)
 
@@ -700,7 +711,7 @@ md(r"""
 
 Human-centred data science asks analysts to remember that data are produced by people, about people, and that analyses affect people [26]. Looking back, these ideas shaped every stage of this project. Sometimes they were deliberate choices; sometimes they were course corrections.
 
-**Choosing the question.** I started, in my first proposal, with a hopeful hypothesis: neighbourhoods with more public housing would be healthier. Reading about how social housing has come to serve the poorest households [7, 8] made me realise that a simple comparison would mostly measure *who social housing is for*. Reporting it carelessly could feed the "unhealthy estates" story that tenants already face. So I split the hypothesis into "raw" and "adjusted" versions. I designed the step-by-step models to make this visible, and I wrote down in advance what would prove each hypothesis wrong. Classmates pointed out that US data would be hard to find and that comparing cities needs care. That pushed me towards New York's richer data and towards comparing neighbourhoods within each city rather than ranking cities.
+**Choosing the question.** I started, in my first proposal, with a hopeful hypothesis: neighbourhoods with more public housing would be healthier. Reading about how social housing has come to serve the poorest households [7, 8] made me realise that a simple comparison would mostly measure *who social housing is for*. Reporting it carelessly could feed the "unhealthy estates" story that tenants already face. So I split the hypothesis into "raw" and "adjusted" versions. I designed the step-by-step models to make this visible, and I wrote down in advance what would prove each hypothesis wrong. Classmates pointed out that US data would be hard to find and that comparing cities needs care. That pushed me towards New York's richer data and towards comparing neighbourhoods within each city rather than ranking cities. Later feedback (Section 4.8) shaped the project too. A feedback session asked for a clear overview of the confounding variables and of how to rerun the study, which made the work easier for others to check. A question after my presentation, whether concentration itself causes worse health, was one the RQ3 analysis could answer directly.
 
 **Understanding where the data came from.** The most important finding of the project came from asking how the data were made. New York's "no link" result looked clean, and I could have reported it and moved on. But my plan had flagged that the American and Dutch health numbers are model estimates. The first results also looked suspicious: the population and income factors alone explained up to 92% of the differences in "health" between neighbourhoods. Reading the method documents showed that the Dutch model uses home ownership itself as an input [23], and the American model uses the same population factors I was adjusting for [13, 14]. Treating datasets as things with a history, rather than as neutral measurements [28], changed what I could claim. Amsterdam's adjusted result became "inconclusive" instead of a finding. New York's result was accepted only once a direct survey pointed the same way.
 
@@ -984,6 +995,7 @@ md(r"""
 | **Share of social housing** | The percentage of households (London) or homes (Amsterdam, New York) in a neighbourhood that are social housing |
 | **Neighbourhood** | The small statistical areas used in each city: MSOAs in London, *buurten* in Amsterdam, census tracts in New York |
 | **Accounting for / adjusting for** | Using statistics to compare neighbourhoods as if they were alike in other ways (such as age and income), to see whether a link remains |
+| **Confounding variable** | A factor, such as income or age, that affects both the share of social housing and health, and so can make them look linked. The models account for these (Section 4.3). |
 | **Raw / unadjusted** | The link before accounting for any other factors |
 | **Regression** | A standard statistical method that measures how one thing changes with another while holding other factors constant |
 | **Common scale** | Measures converted so they can be compared across cities (standard deviations). 0 = no link; around 0.1 = small; 0.3 = moderate; 0.5 or more = large |
