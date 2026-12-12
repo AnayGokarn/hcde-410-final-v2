@@ -1,0 +1,54 @@
+column,description,london,amsterdam,nyc
+row_id,Unique row key: CITY_WAVE_UNITID,,,
+city,City name,London,Amsterdam,New York City
+country,Country,UK,Netherlands,USA
+wave,Reference year of the health outcome (one row per unit per wave),"2011, 2021","2016, 2022","2019, 2022"
+unit_type,Neighbourhood unit,MSOA (~8k residents),buurt,census tract
+unit_id,Official code of the unit in its boundary vintage,MSOA code (E02...),CBS buurt code (BU0363....),11-digit tract GEOID
+unit_name,Official name,Census MSOA name,CBS buurt name,Census Tract N + borough
+district_id,Larger area the unit sits in (for district fixed effects M3),Borough (LAD22 code),Wijk code (WK0363..),County FIPS
+district_name,District name,Borough,Wijk,Borough
+boundary_vintage,Boundary set used by this row,MSOA 2011 or MSOA 2021,CBS indeling (codes identical 2016 & 2022),Census tract 2010 (2019 wave) or 2020 (2022 wave)
+harmonised_unit_id,Stable id for comparing the same place across waves (RQ2). Rows sharing an id are the same place; aggregate both waves to this id before differencing,Union of ONS exact-fit 2011<->2021 MSOA lookup (splits/merges grouped),Same as buurt code,"Connected groups of 2010 and 2020 tracts sharing >= 5% of either tract's land (Census 2020 relationship file); named NYC_H_<smallest 2020 GEOID>. Empty only for the zero-population water tracts (..9901..)"
+harmonised_fit_pct,% of the unit's land area that lies inside its harmonised unit (100 = nests perfectly; lower = some land lost to boundary slivers),100,100,"Median 100, min 92.3 (see nyc_tract_crosswalk sheet)"
+health_data_year,Year the health data refer to,,,
+housing_data_year,Year the housing/exposure data refer to,,,
+controls_data_year,Year the control variables refer to,,,
+population,Usual residents,Census,CBS,ACS B01003
+households,Households,Census,CBS,ACS B11001
+dwellings,Housing units / dwelling stock,,CBS Woningvoorraad,ACS B25001
+social_housing_pct,EXPOSURE: social/public-housing share (%),% households social rented (council + HA),% dwellings owned by housing corporations,HUD public-housing units / ACS housing units (2022 wave only)
+social_housing_definition,Text definition of the exposure for this row,,,
+social_housing_count,Count behind social_housing_pct,Social-rented households,Estimated corporation dwellings (pct x stock),HUD public-housing units in tract
+council_rent_pct,% households renting from council/LA,Census,,
+housing_assoc_rent_pct,% households in other social rent (housing associations),Census,,
+vouchers_pct,Housing Choice Voucher households / ACS housing units (sensitivity exposure),,,HUD HCV by tract (2022 wave)
+all_hud_assisted_pct,All HUD-assisted units / ACS housing units (sensitivity exposure),,,HUD Picture of Subsidized Households Dec 2020 (2019 wave)
+public_housing_median_build_year,Unit-weighted median date-of-full-availability year of public-housing buildings in tract (housing-age proxy),,,HUD PH buildings
+owner_occupied_pct,% owner-occupied (incl. shared ownership in London),Census,CBS Koopwoningen,
+private_rent_pct,% private rented,Census,CBS other landlords,
+poor_health_pct,HEADLINE OUTCOME: % with poor general health (higher = worse),% bad/very bad health (all residents),100 - % perceived health good/very good (18+),% fair/poor health (18+)
+obesity_pct,% obese,,% BMI>=30 (18+),% obese (18+)
+inactivity_pct,% physically inactive,,100 - % meeting activity guideline (18+),% no leisure-time physical activity (18+)
+mental_distress_pct,% poor mental health,,% high risk anxiety/depression (18+),% frequent mental distress (18+)
+depression_pct,% ever diagnosed depression,,,PLACES
+loneliness_pct,% lonely / socially isolated,,% lonely (18+),% social isolation (2022 wave only)
+outcome_source,Source of the outcome columns,,,
+outcome_is_modelled,TRUE if outcomes are small-area model estimates rather than direct counts,FALSE,TRUE,TRUE
+cycles_to_work_school_pct,% who cycle to school or work (RQ3 stretch moderator),,RIVM,
+income,Income control (see income_measure; not comparable across cities),Mean net annual household income (GBP),Mean income per resident (EUR),Median household income (USD)
+income_measure,Definition of income,,,
+income_currency,Currency of income,GBP,EUR,USD
+low_income_pct,Share low income,,% households with low income,% persons below poverty
+low_income_measure,Definition of low_income_pct,,,
+age_65plus_pct,% residents aged 65+,,,
+age_child_pct,% children (see age_child_definition),0-14,0-14,0-17
+age_child_definition,Age band used for age_child_pct,,,
+minority_pct,% ethnic minority / migration background (see minority_definition),% not White,% non-Western migration background,% not non-Hispanic White
+minority_definition,Definition of minority_pct,,,
+single_person_hh_pct,% one-person households,,,
+pop_density_km2,Residents per km2 (land area),,,
+log_pop_density,Natural log of pop_density_km2,,,
+include_in_analysis,TRUE if the row passes all exclusion rules,,,
+exclusion_reason,"Why a row is excluded: population < 500, no households, exposure missing/suppressed, headline outcome missing",,,
+data_quality_note,"Values changed during cleaning: shares of 100-101% clipped to 100 (rounding of published counts); shares >101% set missing (numerator larger than denominator, e.g. HUD units > ACS housing units)",,,

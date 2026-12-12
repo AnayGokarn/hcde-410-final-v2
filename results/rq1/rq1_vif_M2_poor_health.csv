@@ -1,0 +1,24 @@
+city,variable,vif
+London,social_housing_pct,2.6028
+London,age_65plus_pct,2.5285
+London,age_child_pct,1.8861
+London,minority_pct,2.2355
+London,single_person_hh_pct,2.4665
+London,log_pop_density,2.0142
+London,log_income,2.295
+Amsterdam,social_housing_pct,3.0043
+Amsterdam,age_65plus_pct,1.2881
+Amsterdam,age_child_pct,4.5321
+Amsterdam,minority_pct,3.5279
+Amsterdam,single_person_hh_pct,4.4567
+Amsterdam,log_pop_density,1.149
+Amsterdam,log_income,3.9527
+Amsterdam,low_income_pct,1.9758
+New York City,social_housing_pct,1.2519
+New York City,age_65plus_pct,1.3741
+New York City,age_child_pct,1.8245
+New York City,minority_pct,1.7167
+New York City,single_person_hh_pct,1.6768
+New York City,log_pop_density,1.2462
+New York City,log_income,3.8525
+New York City,low_income_pct,3.1893

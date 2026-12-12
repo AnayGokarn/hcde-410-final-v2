@@ -1,0 +1,37 @@
+city,outcome,outcome_label,model,n,beta_std,se_hc1,ci_low,ci_high,p_hc1,se_cluster,p_cluster,n_clusters,pp_per_10pp_social,pp_per_10pp_ci_low,pp_per_10pp_ci_high,attenuation_vs_M0_pct
+London,poor_health_pct,Poor general health,M0,1002,0.7048,0.0283,0.6493,0.7603,0.0,0.0717,0.0,33,0.5388,0.4964,0.5813,0.0
+London,poor_health_pct,Poor general health,M1,1002,0.8384,0.0342,0.7713,0.9055,0.0,0.0771,0.0,33,0.641,0.5897,0.6923,-18.9545
+London,poor_health_pct,Poor general health,M2,1002,0.5475,0.0333,0.4822,0.6129,0.0,0.0744,0.0,33,0.4186,0.3686,0.4685,22.3155
+London,poor_health_pct,Poor general health,M3,1002,0.531,0.0327,0.4669,0.5951,0.0,0.0579,0.0,33,0.4059,0.3569,0.455,24.6621
+Amsterdam,poor_health_pct,Poor general health,M0,360,0.9268,0.0271,0.8737,0.98,0.0,0.0304,0.0,96,2.5837,2.4355,2.7318,0.0
+Amsterdam,poor_health_pct,Poor general health,M1,360,0.4871,0.0332,0.422,0.5521,0.0,0.043,0.0,96,1.3578,1.1763,1.5392,47.4485
+Amsterdam,poor_health_pct,Poor general health,M2,360,0.3518,0.0304,0.2923,0.4114,0.0,0.0368,0.0,96,0.9808,0.8148,1.1467,62.0394
+Amsterdam,poor_health_pct,Poor general health,M3,360,0.3208,0.0466,0.2294,0.4122,0.0,0.061,0.0,96,0.8944,0.6396,1.1491,65.3839
+Amsterdam,obesity_pct,Obesity,M0,360,0.7835,0.0398,0.7054,0.8616,0.0,0.0534,0.0,96,1.276,1.1489,1.4032,0.0
+Amsterdam,obesity_pct,Obesity,M1,360,0.3591,0.0487,0.2637,0.4545,0.0,0.0644,0.0,96,0.5848,0.4294,0.7402,54.1708
+Amsterdam,obesity_pct,Obesity,M2,360,0.205,0.0445,0.1177,0.2923,0.0,0.0527,0.0001,96,0.3339,0.1918,0.4761,73.8304
+Amsterdam,obesity_pct,Obesity,M3,360,0.263,0.0666,0.1326,0.3935,0.0001,0.0938,0.005,96,0.4284,0.2159,0.6409,66.4276
+Amsterdam,inactivity_pct,Physical inactivity,M0,360,0.605,0.0449,0.5169,0.6931,0.0,0.0596,0.0,96,1.5347,1.3113,1.7581,0.0
+Amsterdam,inactivity_pct,Physical inactivity,M1,360,0.1658,0.0477,0.0722,0.2593,0.0005,0.0592,0.0051,96,0.4205,0.1832,0.6579,72.5984
+Amsterdam,inactivity_pct,Physical inactivity,M2,360,0.0289,0.0484,-0.0658,0.1237,0.5496,0.0513,0.5726,96,0.0734,-0.167,0.3138,95.217
+Amsterdam,inactivity_pct,Physical inactivity,M3,360,0.0927,0.0614,-0.0276,0.2131,0.131,0.0787,0.2387,96,0.2353,-0.0701,0.5406,84.6706
+Amsterdam,mental_distress_pct,Poor mental health,M0,360,0.7696,0.0375,0.696,0.8432,0.0,0.0483,0.0,96,1.1561,1.0456,1.2666,0.0
+Amsterdam,mental_distress_pct,Poor mental health,M1,360,0.3744,0.0315,0.3126,0.4362,0.0,0.0443,0.0,96,0.5624,0.4696,0.6553,51.3505
+Amsterdam,mental_distress_pct,Poor mental health,M2,360,0.1987,0.028,0.1438,0.2536,0.0,0.0387,0.0,96,0.2984,0.216,0.3809,74.1852
+Amsterdam,mental_distress_pct,Poor mental health,M3,360,0.1412,0.0338,0.075,0.2075,0.0,0.0378,0.0002,96,0.2122,0.1126,0.3117,81.6474
+New York City,poor_health_pct,Poor general health,M0,2191,0.3978,0.0181,0.3623,0.4332,0.0,0.0255,0.0,5,2.3737,2.1621,2.5852,0.0
+New York City,poor_health_pct,Poor general health,M1,2191,0.2042,0.0148,0.1752,0.2332,0.0,0.0301,0.0,5,1.2184,1.0453,1.3916,48.669
+New York City,poor_health_pct,Poor general health,M2,2191,0.0276,0.0103,0.0075,0.0476,0.0072,0.0215,0.2001,5,0.1644,0.0445,0.2843,93.0732
+New York City,poor_health_pct,Poor general health,M3,2191,0.0428,0.0097,0.0237,0.0618,0.0,0.0117,0.0003,5,0.2551,0.1412,0.3691,89.2513
+New York City,obesity_pct,Obesity,M0,2191,0.254,0.0202,0.2144,0.2937,0.0,0.0247,0.0,5,1.379,1.1639,1.5942,0.0
+New York City,obesity_pct,Obesity,M1,2191,0.0806,0.0161,0.0491,0.1121,0.0,0.0558,0.1487,5,0.4378,0.2667,0.6088,68.2554
+New York City,obesity_pct,Obesity,M2,2191,-0.0197,0.0161,-0.0511,0.0118,0.2202,0.0553,0.7222,5,-0.1068,-0.2776,0.064,107.746
+New York City,obesity_pct,Obesity,M3,2191,0.0409,0.0105,0.0202,0.0615,0.0001,0.0262,0.1195,5,0.2218,0.1097,0.334,83.9128
+New York City,inactivity_pct,Physical inactivity,M0,2191,0.3315,0.0159,0.3004,0.3626,0.0,0.0263,0.0,5,2.2116,2.0041,2.4192,0.0
+New York City,inactivity_pct,Physical inactivity,M1,2191,0.1678,0.0136,0.1412,0.1944,0.0,0.0242,0.0,5,1.1196,0.942,1.2972,49.3771
+New York City,inactivity_pct,Physical inactivity,M2,2191,0.003,0.0099,-0.0164,0.0225,0.7612,0.0128,0.8133,5,0.0201,-0.1096,0.1498,99.0908
+New York City,inactivity_pct,Physical inactivity,M3,2191,0.0162,0.0082,0.0001,0.0322,0.0479,0.0079,0.0402,5,0.108,0.001,0.2151,95.115
+New York City,mental_distress_pct,Poor mental health,M0,2191,0.3316,0.0182,0.2959,0.3672,0.0,0.0196,0.0,5,0.7729,0.6897,0.8561,0.0
+New York City,mental_distress_pct,Poor mental health,M1,2191,0.1957,0.0148,0.1667,0.2246,0.0,0.0337,0.0,5,0.4561,0.3886,0.5236,40.9868
+New York City,mental_distress_pct,Poor mental health,M2,2191,0.0164,0.0127,-0.0084,0.0413,0.1952,0.0272,0.5454,5,0.0383,-0.0196,0.0962,95.0475
+New York City,mental_distress_pct,Poor mental health,M3,2191,0.0148,0.0129,-0.0106,0.0401,0.2533,0.027,0.5839,5,0.0344,-0.0246,0.0935,95.5463

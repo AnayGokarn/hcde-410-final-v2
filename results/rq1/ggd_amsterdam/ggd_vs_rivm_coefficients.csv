@@ -1,0 +1,25 @@
+outcome,spec,source,n,beta_std,ci_low,ci_high,r2
+Poor general health,M0,GGD (direct survey),22,0.606,0.2508,0.9612,0.3993
+Poor general health,M0,RIVM (model-based),22,0.851,0.6673,1.0346,0.7578
+Poor general health,M0,Difference GGD - RIVM (bootstrap),22,-0.2449,-0.5174,-0.042,
+Poor general health,M2-lite,GGD (direct survey),22,0.0587,-0.6923,0.8097,0.6953
+Poor general health,M2-lite,RIVM (model-based),22,0.2474,0.0659,0.429,0.9726
+Poor general health,M2-lite,Difference GGD - RIVM (bootstrap),22,-0.1887,-0.9788,0.5283,
+Overweight incl. obesity (BMI ≥ 25),M0,GGD (direct survey),22,0.6107,0.2685,0.9529,0.3675
+Overweight incl. obesity (BMI ≥ 25),M0,RIVM (model-based),22,0.7483,0.4265,1.0701,0.5405
+Overweight incl. obesity (BMI ≥ 25),M0,Difference GGD - RIVM (bootstrap),22,-0.1376,-0.3285,-0.013,
+Overweight incl. obesity (BMI ≥ 25),M2-lite,GGD (direct survey),22,-0.3842,-1.3409,0.5725,0.7754
+Overweight incl. obesity (BMI ≥ 25),M2-lite,RIVM (model-based),22,-0.0065,-0.3117,0.2987,0.9102
+Overweight incl. obesity (BMI ≥ 25),M2-lite,Difference GGD - RIVM (bootstrap),22,-0.3777,-1.0042,0.268,
+Physical inactivity,M0,GGD (direct survey),22,0.6859,0.3404,1.0313,0.4379
+Physical inactivity,M0,RIVM (model-based),22,0.6709,0.3283,1.0134,0.4314
+Physical inactivity,M0,Difference GGD - RIVM (bootstrap),22,0.015,-0.1155,0.1644,
+Physical inactivity,M2-lite,GGD (direct survey),22,-0.1323,-0.7054,0.4408,0.8052
+Physical inactivity,M2-lite,RIVM (model-based),22,-0.1219,-0.4046,0.1608,0.907
+Physical inactivity,M2-lite,Difference GGD - RIVM (bootstrap),22,-0.0104,-0.8163,0.6047,
+Poor mental health (K10),M0,GGD (direct survey),22,0.5603,0.1247,0.9959,0.324
+Poor mental health (K10),M0,RIVM (model-based),22,0.7716,0.5108,1.0324,0.6192
+Poor mental health (K10),M0,Difference GGD - RIVM (bootstrap),22,-0.2113,-0.5049,0.0094,
+Poor mental health (K10),M2-lite,GGD (direct survey),22,-0.2755,-1.0865,0.5354,0.6415
+Poor mental health (K10),M2-lite,RIVM (model-based),22,0.0618,-0.2018,0.3254,0.9186
+Poor mental health (K10),M2-lite,Difference GGD - RIVM (bootstrap),22,-0.3374,-0.9554,0.3074,

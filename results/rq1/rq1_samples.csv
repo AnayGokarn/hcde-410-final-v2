@@ -1,0 +1,10 @@
+city,outcome,eligible,n,dropped_incomplete,population
+London,poor_health_pct,1002,1002,0,8799757
+Amsterdam,poor_health_pct,361,360,1,862295
+Amsterdam,obesity_pct,361,360,1,862295
+Amsterdam,inactivity_pct,361,360,1,862295
+Amsterdam,mental_distress_pct,361,360,1,862295
+New York City,poor_health_pct,2204,2191,13,8568663
+New York City,obesity_pct,2204,2191,13,8568663
+New York City,inactivity_pct,2204,2191,13,8568663
+New York City,mental_distress_pct,2204,2191,13,8568663

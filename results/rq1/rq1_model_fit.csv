@@ -1,0 +1,37 @@
+city,outcome,model,n,k_params,r2,adj_r2
+London,poor_health_pct,M0,1002,2,0.5047,0.5042
+London,poor_health_pct,M1,1002,7,0.6567,0.6547
+London,poor_health_pct,M2,1002,8,0.775,0.7734
+London,poor_health_pct,M3,1002,40,0.8392,0.8327
+Amsterdam,poor_health_pct,M0,360,2,0.7733,0.7726
+Amsterdam,poor_health_pct,M1,360,7,0.9335,0.9323
+Amsterdam,poor_health_pct,M2,360,9,0.9513,0.9502
+Amsterdam,poor_health_pct,M3,360,104,0.9774,0.9683
+Amsterdam,obesity_pct,M0,360,2,0.5185,0.5172
+Amsterdam,obesity_pct,M1,360,7,0.8671,0.8648
+Amsterdam,obesity_pct,M2,360,9,0.895,0.8926
+Amsterdam,obesity_pct,M3,360,104,0.9594,0.943
+Amsterdam,inactivity_pct,M0,360,2,0.325,0.3231
+Amsterdam,inactivity_pct,M1,360,7,0.8194,0.8163
+Amsterdam,inactivity_pct,M2,360,9,0.8651,0.8621
+Amsterdam,inactivity_pct,M3,360,104,0.9555,0.9376
+Amsterdam,mental_distress_pct,M0,360,2,0.5463,0.545
+Amsterdam,mental_distress_pct,M1,360,7,0.8935,0.8917
+Amsterdam,mental_distress_pct,M2,360,9,0.9276,0.9259
+Amsterdam,mental_distress_pct,M3,360,104,0.9813,0.9738
+New York City,poor_health_pct,M0,2191,2,0.1721,0.1717
+New York City,poor_health_pct,M1,2191,7,0.6863,0.6854
+New York City,poor_health_pct,M2,2191,9,0.8833,0.8829
+New York City,poor_health_pct,M3,2191,13,0.9007,0.9001
+New York City,obesity_pct,M0,2191,2,0.0726,0.0722
+New York City,obesity_pct,M1,2191,7,0.5663,0.5651
+New York City,obesity_pct,M2,2191,9,0.6322,0.6309
+New York City,obesity_pct,M3,2191,13,0.7792,0.7779
+New York City,inactivity_pct,M0,2191,2,0.1212,0.1207
+New York City,inactivity_pct,M1,2191,7,0.6808,0.68
+New York City,inactivity_pct,M2,2191,9,0.8651,0.8646
+New York City,inactivity_pct,M3,2191,13,0.9025,0.902
+New York City,mental_distress_pct,M0,2191,2,0.1246,0.1242
+New York City,mental_distress_pct,M1,2191,7,0.5281,0.5268
+New York City,mental_distress_pct,M2,2191,9,0.7357,0.7348
+New York City,mental_distress_pct,M3,2191,13,0.7402,0.7387

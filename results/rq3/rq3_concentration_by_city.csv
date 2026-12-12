@@ -1,0 +1,4 @@
+city,units,global_morans_i,p_perm,dissimilarity_index,high_high_units,pct_social_stock_in_high_high,high_low_units,units_with_any_social,median_share_where_any
+London,1002,0.488,0.001,0.345,176,34.669,22,1002,19.511
+Amsterdam,361,0.268,0.001,0.422,46,22.009,3,336,38.0
+New York City,2204,0.171,0.001,0.916,71,44.263,21,272,16.646

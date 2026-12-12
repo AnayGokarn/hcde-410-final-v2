@@ -1,0 +1,8 @@
+,social_housing_pct,council_rent_pct,housing_assoc_rent_pct,imd_income_pct,log_income,no_qual_pct,never_worked_pct
+social_housing_pct,1.0,0.87,0.72,0.86,-0.56,0.33,0.52
+council_rent_pct,0.87,1.0,0.28,0.74,-0.51,0.33,0.46
+housing_assoc_rent_pct,0.72,0.28,1.0,0.62,-0.37,0.17,0.36
+imd_income_pct,0.86,0.74,0.62,1.0,-0.77,0.63,0.77
+log_income,-0.56,-0.51,-0.37,-0.77,1.0,-0.82,-0.75
+no_qual_pct,0.33,0.33,0.17,0.63,-0.82,1.0,0.8
+never_worked_pct,0.52,0.46,0.36,0.77,-0.75,0.8,1.0

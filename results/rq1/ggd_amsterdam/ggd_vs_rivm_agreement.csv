@@ -1,0 +1,5 @@
+outcome,pearson_r,mean_abs_diff_pp,max_abs_diff_pp,share_identical_within_0.5pp,ggd_mean,rivm_mean
+Poor general health,0.749,4.075,11.216,0.0,33.182,33.946
+Overweight incl. obesity (BMI ≥ 25),0.867,3.856,9.504,0.136,42.773,44.413
+Physical inactivity,0.881,3.636,11.847,0.227,45.045,47.389
+Poor mental health (K10),0.82,2.72,10.237,0.182,15.818,15.216

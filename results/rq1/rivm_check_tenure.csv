@@ -1,0 +1,16 @@
+city,outcome,spec,n,beta_social,ci_low,ci_high,beta_owner,r2,corr_social_owner
+London,poor_health_pct,M2,1002,0.5475,0.4822,0.6129,,0.775,-0.7838
+London,poor_health_pct,M2 + owner-occupied %,1002,0.4936,0.4155,0.5718,-0.1596,0.7769,-0.7838
+London,poor_health_pct,Controls only (no social housing),1002,,,,,0.6576,-0.7838
+Amsterdam,poor_health_pct,M2,360,0.3518,0.2923,0.4114,,0.9513,-0.5322
+Amsterdam,poor_health_pct,M2 + owner-occupied %,360,0.2903,0.2275,0.3531,-0.1472,0.9574,-0.5322
+Amsterdam,poor_health_pct,Controls only (no social housing),360,,,,,0.9168,-0.5322
+Amsterdam,obesity_pct,M2,360,0.205,0.1177,0.2923,,0.895,-0.5322
+Amsterdam,obesity_pct,M2 + owner-occupied %,360,0.1431,0.0491,0.2371,-0.1481,0.9008,-0.5322
+Amsterdam,obesity_pct,Controls only (no social housing),360,,,,,0.884,-0.5322
+Amsterdam,inactivity_pct,M2,360,0.0289,-0.0658,0.1237,,0.8651,-0.5322
+Amsterdam,inactivity_pct,M2 + owner-occupied %,360,-0.0015,-0.106,0.1031,-0.0727,0.8666,-0.5322
+Amsterdam,inactivity_pct,Controls only (no social housing),360,,,,,0.8649,-0.5322
+Amsterdam,mental_distress_pct,M2,360,0.1987,0.1438,0.2536,,0.9276,-0.5322
+Amsterdam,mental_distress_pct,M2 + owner-occupied %,360,0.108,0.0547,0.1614,-0.2168,0.9413,-0.5322
+Amsterdam,mental_distress_pct,Controls only (no social housing),360,,,,,0.9163,-0.5322

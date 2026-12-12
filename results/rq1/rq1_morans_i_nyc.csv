@@ -1,0 +1,9 @@
+city,outcome,model,morans_i,p_perm,neighbours
+New York City,poor_health_pct,M2,0.2742,0.001,8 nearest tract centroids
+New York City,poor_health_pct,M3,0.1797,0.001,8 nearest tract centroids
+New York City,obesity_pct,M2,0.7149,0.001,8 nearest tract centroids
+New York City,obesity_pct,M3,0.7083,0.001,8 nearest tract centroids
+New York City,inactivity_pct,M2,0.353,0.001,8 nearest tract centroids
+New York City,inactivity_pct,M3,0.2459,0.001,8 nearest tract centroids
+New York City,mental_distress_pct,M2,0.3985,0.001,8 nearest tract centroids
+New York City,mental_distress_pct,M3,0.3897,0.001,8 nearest tract centroids

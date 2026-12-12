@@ -1,0 +1,5 @@
+outcome,n,pearson_r_chs_places,chs_mean,places_mean,chs_small_number_flags
+Poor general health,42,0.717,15.683,19.364,4
+Obesity,42,0.88,26.8,26.82,10
+Physical inactivity,42,0.808,28.412,27.716,12
+Poor mental health*,42,0.332,13.169,16.061,0
