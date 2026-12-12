@@ -2,146 +2,152 @@
 
 **Anay Gokarn** · Human Centered Design & Engineering, University of Washington · HCDE 410 final project, 2026
 
-This study asks whether neighbourhoods with more public or social housing have different health, whether health changed where social housing changed, and whether it matters if social housing is spatially concentrated or dispersed. It compares **London**, **Amsterdam** and **New York City** using open neighbourhood-level data from 2011–2022: about 7,400 neighbourhood-years across London MSOAs, Amsterdam buurten and NYC census tracts.
+This study looks at whether neighbourhoods with more social housing (homes rented below market price and given out based on need) have different health. It also asks whether health changed when the amount of social housing changed, and whether it matters if social housing is clustered together or spread out. It compares **London**, **Amsterdam** and **New York City** using free, public data from 2011–2022 on about 7,400 neighbourhoods (counting each neighbourhood once per year of data).
 
-The study is observational and ecological. It describes **neighbourhood-level associations**, not effects of living in social housing.
+The study looks at **neighbourhoods, not individual people**. It describes patterns. It does not show what living in social housing does to a person's health.
 
-> **Start here: [`final_report.ipynb`](final_report.ipynb)** is the main documentation: the full research report (introduction, related work, research questions, methodology, findings, discussion and limitations, reflection, conclusion, references) with code cells that load every table and figure. [`final_report.html`](final_report.html) is the same report with code hidden, for reading in a browser.
+> **Start here: [`final_report.ipynb`](final_report.ipynb).** This notebook is the main documentation. It contains the full report (introduction, background, research questions, methods, findings, discussion and limitations, reflection, conclusion and references), along with code that loads every table and figure. [`final_report.html`](final_report.html) is the same report with the code hidden, for reading in a web browser.
 
 ## Main findings
 
-- **Raw:** in all three cities, neighbourhoods with more social housing report worse health on every indicator.
-- **Adjusted for age, ethnicity, household type, density and income:**
-  - **London:** the association persists (about +0.4 percentage points of bad/very bad health per +10 points of social renting) and survives every robustness check.
-  - **NYC:** it falls to about zero, confirmed by directly surveyed data.
-  - **Amsterdam:** inconclusive.
-- **Measurement matters.** Amsterdam's and NYC's neighbourhood health figures are model-based estimates built from residents' demographics. Adjusted analyses of them mostly echo the model's inputs, and compared with direct surveys they overstate the raw social-housing gradient.
-- **Change over time (London, 2011→2021):** change in social-renting share tracks change in health at the same rate as the cross-section, consistent with changes in *who lives there*.
-- **Concentration (London):** concentrated social housing shows no health penalty compared with dispersed social housing.
+- **Before accounting for who lives there:** in all three cities, neighbourhoods with more social housing have worse health on every measure.
+- **After accounting for age, ethnicity, household type, population density and income:**
+  - **London:** the link remains. For every 10 extra percentage points of social housing, about 0.4 more people in every 100 report bad or very bad health. It held up under every check.
+  - **New York:** the link mostly disappears. Direct survey data for 42 large areas also show no clear link, so this does not seem to be caused by the estimated health data.
+  - **Amsterdam:** the data cannot give a clear answer.
+- **The type of health data matters.** In Amsterdam and New York, neighbourhood health numbers are estimated by a computer model, partly from residents' age, income and other traits. Adjusting for those same traits mostly just repeats what went into the model. In Amsterdam, these estimates also made the basic health gap clearly larger than a direct survey did; New York pointed the same way, but not clearly.
+- **Change over time (London, 2011→2021):** health changed along with the share of social housing, at the same rate as in the single-year comparison. So fixed features of places (such as buildings or reputation) do not explain the link.
+- **Clustering (London):** clustered social housing was not linked to worse health than spread-out social housing.
 
-The evidence fits selection and residualisation (social housing is allocated by need), not social housing harming health.
+Overall, the evidence is most consistent with social-housing areas having worse health mainly because social housing is given to people with greater needs. Neighbourhood data cannot rule out some effect of the housing on its own tenants, and there is no sign that clustering social housing is harmful.
 
 ## What's in this repository
 
-| Path | Contents |
+| Path | What it contains |
 |---|---|
-| [`final_report.ipynb`](final_report.ipynb) | **Main documentation.** The research report as a notebook. Appendix A explains how to reproduce it; Appendix B re-fits the headline models inside the notebook and checks them against the saved results. |
-| [`final_report.html`](final_report.html) | The same report, code hidden |
-| [`proposal.ipynb`](proposal.ipynb) / [`proposal.html`](proposal.html) | The Final Project study plan that this report builds on (report §4.7 compares plan and outcome) |
-| [`documentation.html`](documentation.html) | Technical documentation: detailed methods, every result table, and all source code in one page |
-| [`data/raw/`](data/raw) | **Original datasets**, unchanged, by city (except the two files described in [Data not included](#data-not-included)) |
-| [`data/processed/housing_health_combined.csv`](data/processed/housing_health_combined.csv) / [`.xlsx`](data/processed/housing_health_combined.xlsx) | **Cleaned and combined dataset**: one row per neighbourhood per wave, all three cities (7,437 rows × 52 columns). The `.xlsx` adds sheets with the data dictionary, sources, exclusion counts and the NYC tract crosswalk. |
-| [`data/processed/nyc_tract_crosswalk_2010_2020.csv`](data/processed/nyc_tract_crosswalk_2010_2020.csv) | NYC 2010↔2020 tract crosswalk used to compare waves |
-| [`data/data_dictionary.csv`](data/data_dictionary.csv), [`data/sources.csv`](data/sources.csv), [`data/README.md`](data/README.md) | Every column defined; every source with URL, licence and retrieval date; dataset structure and cleaning notes |
-| [`scripts/`](scripts) | All code (Python), one script per step (see the pipeline below) |
-| [`results/`](results) | Model outputs (CSV), figures (PNG/SVG) and a short README per analysis |
-| [`limitations.md`](limitations.md) | What the data leave out (also in report §6.4) |
-| [`requirements.txt`](requirements.txt) | Pinned package versions |
+| [`final_report.ipynb`](final_report.ipynb) | **Main documentation**: the full report as a notebook. Appendix A explains how to reproduce it. Appendix B recalculates the main results inside the notebook and checks that they, and the main numbers typed in the text, match the saved results. Appendix C gives the technical details of every method. Appendix D is a glossary of terms. |
+| [`final_report.html`](final_report.html) | The same report with the code hidden |
+| [`proposal.ipynb`](proposal.ipynb) / [`proposal.html`](proposal.html) | The study plan this report builds on (report Section 4.7 compares the plan with what was done) |
+| [`documentation.html`](documentation.html) | Detailed technical documentation: full methods, every results table, and all the code on one page |
+| [`data/raw/`](data/raw) | **Original datasets**, unchanged, sorted by city (except two files explained under [Data not included](#data-not-included)) |
+| [`data/processed/housing_health_combined.csv`](data/processed/housing_health_combined.csv) / [`.xlsx`](data/processed/housing_health_combined.xlsx) | **Cleaned and combined dataset**: one row per neighbourhood per year, for all three cities (7,437 rows, 53 columns). The Excel version has extra sheets explaining each column, each source, what was excluded, and how New York's areas were matched between years. |
+| [`data/processed/nyc_tract_crosswalk_2010_2020.csv`](data/processed/nyc_tract_crosswalk_2010_2020.csv) | Table matching New York's 2010 and 2020 census areas, used to compare years |
+| [`data/data_dictionary.csv`](data/data_dictionary.csv), [`data/sources.csv`](data/sources.csv), [`data/README.md`](data/README.md) | What every column means; every source with its web address, licence and download date; how the dataset is organised and cleaned |
+| [`scripts/`](scripts) | All the code (Python), one script per step (see the list below) |
+| [`results/`](results) | Results tables (CSV), figures (PNG and SVG) and a short explanation (README) for each analysis |
+| [`limitations.md`](limitations.md) | What the data leave out (also in report Section 6.4) |
+| [`requirements.txt`](requirements.txt) | The exact versions of the Python packages used |
 | [`LICENSE`](LICENSE) | MIT licence for the code |
 
 ## How to rerun the study
 
-There are three levels of rerun, depending on how much you want to verify. All commands run from the repository root.
+There are three levels, depending on how much you want to check. Run every command from the main project folder.
 
 ### 1. Set up (once)
-Requires **Python 3.11+** (tested on Python 3.13.7, Windows 11). No API keys or accounts are needed.
+You need **Python 3.11 or newer** (tested on Python 3.13.7, Windows 11). No accounts or access keys are needed.
 
 ```bash
 python -m venv .venv
 # Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-pip install jupyterlab        # optional: only needed to open the notebook interactively
+pip install jupyterlab        # optional: only needed to open the notebook yourself
 ```
 
-### 2a. Quick check: rerun the report only (~1 minute)
-All model outputs in `results/` are committed, so the report can be regenerated without rerunning the models:
+### 2a. Quick check: rerun the report only (under 1 minute)
+All the results are already saved in `results/`, so you can rebuild the report without redoing the analysis:
 
 ```bash
-python scripts/build_final_report.py     # executes the notebook, rewrites final_report.ipynb and final_report.html
+python scripts/build_final_report.py     # runs the notebook and rewrites final_report.ipynb and final_report.html
 ```
 
-Or open `final_report.ipynb` in Jupyter (`jupyter lab`) or VS Code and choose **Restart Kernel and Run All**. The notebook must run with the repository root as its working directory (the default when you open it from there). **Appendix B** re-estimates the headline coefficients from `data/processed/housing_health_combined.csv` and fails with an error if they differ from the saved results.
+Or open `final_report.ipynb` in Jupyter (`jupyter lab`) or VS Code and choose **Restart Kernel and Run All**. The notebook must run from the main project folder, which is the default when you open it there. **Appendix B** recalculates the main results from the combined dataset and stops with an error if they don't match the saved results.
 
-### 2b. Full rerun: from raw data to report (most of the time is the spatial step, 15–30 minutes)
+### 2b. Full rerun: from the original data to the report (most of the time is step 3, which takes 15–30 minutes)
 
-First download the two raw datasets that are not redistributed (see [Data not included](#data-not-included)):
+First, download the two datasets that can't be shared in this repository (see [Data not included](#data-not-included)):
 
 ```bash
-python scripts/fetch_excluded_data.py --only bbga   # needed for the Amsterdam GGD cross-check (step 7)
+python scripts/fetch_excluded_data.py --only bbga   # needed for the Amsterdam survey check (step 7)
 python scripts/fetch_excluded_data.py --only nycha  # optional: not used in any analysis
 ```
 
-Then run the pipeline **in this order**. Each step reads only `data/` and the outputs of earlier steps, and overwrites its own outputs in `results/`:
+Then run the scripts **in this order**. Each step uses only `data/` and the results of earlier steps, and replaces its own files in `results/`:
 
 ```bash
-python scripts/build_dataset.py              # 1. data/raw -> data/processed (cleaning, harmonisation, crosswalks)
-python scripts/rq1_regressions.py            # 2. RQ1 nested models M0-M3
-python scripts/rq1_spatial.py                # 3. spatial diagnostics + spatial error/lag models (slow: 15-30 min)
+python scripts/build_dataset.py              # 1. clean and combine the original data into data/processed
+python scripts/rq1_regressions.py            # 2. RQ1: main models (Models 0-3)
+python scripts/rq1_spatial.py                # 3. checks that account for neighbouring areas (slow: 15-30 min)
 python scripts/rq1_figure.py                 # 4. Figure 1
-python scripts/rivm_check.py                 # 5. Amsterdam: RIVM model-input check
-python scripts/chs_crosscheck.py             # 6. NYC: Community Health Survey vs PLACES
-python scripts/ggd_amsterdam_crosscheck.py   # 7. Amsterdam: GGD survey vs RIVM (needs the BBGA download)
-python scripts/london_robustness.py          # 8. London robustness checks
+python scripts/rivm_check.py                 # 5. Amsterdam: what goes into the health estimates
+python scripts/chs_crosscheck.py             # 6. New York: survey data vs estimates
+python scripts/ggd_amsterdam_crosscheck.py   # 7. Amsterdam: survey data vs estimates (needs the download above)
+python scripts/london_robustness.py          # 8. London: extra checks
 python scripts/london_robustness_figure.py   #    Figure 2
-python scripts/rq2_london.py                 # 9. RQ2: London change 2011->2021
+python scripts/rq2_london.py                 # 9. RQ2: London change, 2011-2021
 python scripts/rq2_london_figure.py          #    Figure 3
-python scripts/rq3_concentration.py          # 10. RQ3: concentration (a few minutes)
+python scripts/rq3_concentration.py          # 10. RQ3: clustering (a few minutes)
 python scripts/rq3_figure.py                 #    Figure 4
-python scripts/build_documentation.py        # 11. -> documentation.html
-python scripts/build_final_report.py         # 12. -> final_report.ipynb + final_report.html
+python scripts/build_documentation.py        # 11. creates documentation.html
+python scripts/build_final_report.py         # 12. creates final_report.ipynb and final_report.html
 ```
 
-### 3. Verifying the results
-- **Determinism.** All random procedures (permutation tests, bootstraps, Local Moran's I) use a fixed seed (410), so a full rerun with the pinned package versions should reproduce the committed CSVs. If you use git, `git status` / `git diff results/` after a full rerun shows any file that changed.
-- **Headline check.** Appendix B of the report recomputes the RQ1 M0 and M2 coefficients for every city and asserts that they match `results/rq1/rq1_coefficients.csv`.
-- **Re-downloading the raw data (optional).** The raw files in `data/raw/` were downloaded once from the URLs in [`data/sources.csv`](data/sources.csv) (retrieved 28 Nov 2026). To refresh the NYC ACS data from the Census Bureau, run `python scripts/fetch_acs_nyc.py` (it streams about 650 MB of nationwide files and keeps about 1.5 MB). Providers sometimes revise published data, so re-downloaded files may differ slightly from the committed ones.
+### 3. Checking the results
+- **Same results every time.** Every step that involves randomness uses a fixed starting value ("seed" 410). A full rerun with the package versions in `requirements.txt` should therefore reproduce the saved results. If you use git, `git status` or `git diff` after a full rerun shows any file that changed. A few files always change because they contain the run date or are regenerated in full: `results/rq1/rq1_full_tables.txt` (dates in the statistical output), the `.svg` figures (creation date), `documentation.html`, `final_report.ipynb` and `final_report.html`. Any other change in `results/` would mean a result is different.
+- **Main result check.** Appendix B of the report recalculates the main RQ1 results for every city and checks that they match `results/rq1/rq1_coefficients.csv`. It also checks the main numbers typed in the report's text against the result files.
+- **Downloading the original data again (optional).** The files in `data/raw/` were downloaded once, on 28 November 2026, from the web addresses in [`data/sources.csv`](data/sources.csv). To download the New York census data again, run `python scripts/fetch_acs_nyc.py`. It downloads about 650 MB of national files and keeps about 1.5 MB. Data providers sometimes revise published figures, so a fresh download may differ slightly from the saved files.
 
-## Variables (summary)
+## What was measured (summary)
 
-Every model regresses a **health outcome** (higher = worse health) on the **social-housing share**, adding controls in nested steps: **M0** raw; **M1** + % aged 65+, % children, % minority, % one-person households, log density; **M2** (main) + log income and % low income/poverty; **M3** + district fixed effects. Models are population-weighted, with variables z-scored within each city. Report §4.3 gives each variable's definition in each city, and [`data/data_dictionary.csv`](data/data_dictionary.csv) defines every column of the combined dataset.
+Every analysis asks how a **health measure** (where a higher number means worse health) changes with the **share of social housing**, while accounting for other factors in steps:
+- **Model 0:** no adjustment.
+- **Model 1:** adds age (% aged 65+, % children), % from an ethnic minority, % living alone, and population density (people per square kilometre).
+- **Model 2** (main model): also adds income and % with low income.
+- **Model 3:** compares neighbourhoods only with others in the same borough or district.
 
-| | London | Amsterdam | NYC |
+Larger neighbourhoods count for more, so that every resident counts equally. Report Section 4.3 defines every measure for each city, and [`data/data_dictionary.csv`](data/data_dictionary.csv) explains every column in the dataset.
+
+| | London | Amsterdam | New York |
 |---|---|---|---|
-| Unit (waves) | MSOA (2011, 2021) | buurt (2016, 2022) | census tract (2019, 2022) |
-| Headline outcome | % bad/very bad health, Census (**direct count**) | 100 − % good/very good perceived health, RIVM (**model-based**) | % fair/poor health, CDC PLACES (**model-based**) |
-| Other outcomes | – | obesity, inactivity, poor mental health | obesity, inactivity, poor mental health |
-| Exposure | % households renting from council or housing association | % dwellings owned by housing corporations | HUD public-housing units ÷ ACS housing units |
-| Direct-survey check | – | GGD Amsterdam, 22 districts | NYC Community Health Survey, 42 UHF areas |
+| Neighbourhood unit (years) | MSOA, a statistical area of about 8,800 people (2011, 2021) | buurt, a neighbourhood of about 2,400 people (2016, 2022) | census tract, about 3,900 people (2019, 2022) |
+| Main health measure | % reporting bad or very bad health in the Census (**counted directly**) | % not reporting good health (**estimated by a model**) | % reporting fair or poor health (**estimated by a model**) |
+| Other health measures | – | obesity, physical inactivity, poor mental health | obesity, physical inactivity, poor mental health |
+| Share of social housing | % of households renting from a council or housing association | % of homes owned by non-profit housing corporations | public-housing apartments as a % of all homes |
+| Direct survey used as a check | – | Amsterdam health service survey, 22 districts | NYC Community Health Survey, 42 neighbourhoods |
 
 ## Data sources and licences
 
-All data are public and aggregated: no individual-level data are used. The table summarises each provider. [`data/sources.csv`](data/sources.csv) lists every dataset with its exact file, URL, licence, whether it is redistributed here, and its retrieval date (28 Nov 2026).
+All data are public and contain only neighbourhood totals. No information about individual people is used. The table summarises each data provider. [`data/sources.csv`](data/sources.csv) lists every dataset with its file name, web address, licence, whether it is included in this repository, and the date it was downloaded (28 November 2026).
 
-| Provider | Datasets used | Licence / terms | In this repo |
+| Provider | Data used | Licence or terms | Included here? |
 |---|---|---|---|
-| Office for National Statistics (via Nomis and the ONS Geoportal) | Census 2011 and 2021 (tenure, general health, age, ethnicity, household composition, density, qualifications, NS-SeC); small-area income estimates; MSOA lookups and centroids | [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) | ✅ |
-| Ministry of Housing, Communities & Local Government | English Indices of Deprivation 2019 (File 7) | Open Government Licence v3.0 | ✅ |
-| Statistics Netherlands (CBS) | Kerncijfers wijken en buurten 2016, 2022, 2024; buurt names | [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) | ✅ |
-| RIVM (published via CBS) | Gezondheid per wijk en buurt (50120NED, 50150NED) | CC-BY 4.0 | ✅ |
-| CBS / PDOK | Wijk- en buurtkaart 2022 (Amsterdam buurt polygons) | CC-BY 4.0 (catalogue; the service metadata says CC0) | ✅ |
-| Gemeente Amsterdam | GGW-gebieden boundaries (Kernregistratie gebieden) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | ✅ |
-| **Gemeente Amsterdam, Onderzoek en Statistiek** | **BBGA: GGD Amsterdam Gezondheidsmonitor 2022 figures by district** | **No licence stated** | ❌ see below |
-| CDC | PLACES census-tract data, 2021 and 2024 releases | US Government work, public domain | ✅ |
-| US Census Bureau | ACS 5-year (2015–19, 2018–22) summary files; Gazetteer; 2020↔2010 tract relationship file | US Government work, public domain | ✅ |
-| US Dept. of Housing and Urban Development (HUD eGIS) | Public Housing Buildings; Housing Choice Vouchers by Tract; Picture of Subsidized Households snapshot | US Government work, public domain | ✅ |
-| NYC Dept. of Health and Mental Hygiene ([EHDP-data](https://github.com/nychealth/EHDP-data)) | Community Health Survey indicators by UHF42; UHF42 boundaries; ZCTA→UHF lookup | Apache-2.0 (licence copy in [`data/raw/nyc/chs/LICENSE-EHDP-data.txt`](data/raw/nyc/chs/LICENSE-EHDP-data.txt)) | ✅ |
+| UK Office for National Statistics (via Nomis and the ONS Geoportal) | Census 2011 and 2021 (housing type, general health, age, ethnicity, household type, population density, education, type of job); local income estimates; area lookup tables and locations | [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) | ✅ |
+| UK Ministry of Housing, Communities & Local Government | English Indices of Deprivation 2019 | Open Government Licence v3.0 | ✅ |
+| Statistics Netherlands (CBS) | Neighbourhood key figures 2016, 2022 and 2024; neighbourhood names | [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) | ✅ |
+| RIVM, the Dutch public-health institute (published via CBS) | Neighbourhood health estimates (tables 50120NED and 50150NED) | CC-BY 4.0 | ✅ |
+| CBS / PDOK | Amsterdam neighbourhood boundaries, 2022 | CC-BY 4.0 (the data catalogue says CC-BY; the service itself says CC0) | ✅ |
+| City of Amsterdam | District boundaries | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | ✅ |
+| **City of Amsterdam, Research and Statistics (BBGA database)** | **Amsterdam health service (GGD) 2022 survey results by district** | **No licence stated** | ❌ see below |
+| US Centers for Disease Control and Prevention (CDC) | PLACES neighbourhood health estimates, 2021 and 2024 releases | US government work, public domain | ✅ |
+| US Census Bureau | American Community Survey 5-year data (2015–19, 2018–22); area locations; table matching 2010 and 2020 areas | US government work, public domain | ✅ |
+| US Department of Housing and Urban Development (HUD) | Public-housing buildings; housing vouchers by area; snapshot of all assisted housing | US government work, public domain | ✅ |
+| NYC Department of Health and Mental Hygiene ([EHDP-data](https://github.com/nychealth/EHDP-data)) | Community Health Survey results for 42 neighbourhoods; their boundaries; ZIP code lookup | Apache-2.0 (licence copy in [`data/raw/nyc/chs/LICENSE-EHDP-data.txt`](data/raw/nyc/chs/LICENSE-EHDP-data.txt)) | ✅ |
 | **NYC Housing Authority (NYC Open Data)** | **NYCHA Development Data Book** | **NYC Open Data Terms of Use** ([overview](https://opendata.cityofnewyork.us/overview/), [terms](https://www.nyc.gov/main/terms-of-use)) | ❌ see below |
 
-**Attribution:**
+**Credits required by the licences:**
 - Contains public sector information licensed under the Open Government Licence v3.0 (Office for National Statistics; Ministry of Housing, Communities & Local Government).
 - Source: CBS, RIVM and PDOK (CC-BY 4.0).
 - Source: NYC Department of Health and Mental Hygiene, Environment & Health Data Portal (Apache-2.0).
 
 ## Data not included
 
-Two raw datasets are kept out of version control by [`.gitignore`](.gitignore), along with one file derived from them. `python scripts/fetch_excluded_data.py` downloads them to the expected paths. It reproduces the files used in this analysis exactly (checked 2 Dec 2026).
+Two original datasets, and one file made from them, are left out of the repository (they are listed in [`.gitignore`](.gitignore)). Running `python scripts/fetch_excluded_data.py` downloads them to the right place. I checked on 2 December 2026 that it produces exactly the files used in this analysis.
 
 | File(s) | Source | Why it isn't included | How to get it |
 |---|---|---|---|
-| `data/raw/amsterdam/bbga/bbga_kerncijfers_health.json`, `bbga_indicatoren_definities.json` | City of Amsterdam, Basisbestand Gebieden Amsterdam (BBGA), Onderzoek en Statistiek: [API](https://api.data.amsterdam.nl/v1/bbga/) | **No licence is stated.** I checked the API dataset metadata, the national catalogue (data.overheid.nl) and the publisher's site ([onderzoek.amsterdam.nl](https://onderzoek.amsterdam.nl)). The data are public, but without a licence permission to redistribute isn't established. | `python scripts/fetch_excluded_data.py --only bbga`. The city marks this API as *deprecated*: if it stops working, download the BBGA tables from onderzoek.amsterdam.nl. |
-| `results/rq1/ggd_amsterdam/gebied_analysis_frame.csv` | Derived from the BBGA files above | It contains the BBGA district values verbatim. Only summary statistics derived from them (coefficients, agreement measures) are committed. | Regenerated by `python scripts/ggd_amsterdam_crosscheck.py` |
-| `data/raw/nyc/nycha_development_data_book.csv` | NYC Housing Authority, [Development Data Book](https://data.cityofnewyork.us/resource/evjd-dqpz) (NYC Open Data) | It's governed by the NYC Open Data Terms of Use rather than an open licence. It was downloaded for context but **isn't used in any analysis**, so there's no need to redistribute it. | `python scripts/fetch_excluded_data.py --only nycha` |
+| `data/raw/amsterdam/bbga/bbga_kerncijfers_health.json`, `bbga_indicatoren_definities.json` | City of Amsterdam statistics database (BBGA): [data service](https://api.data.amsterdam.nl/v1/bbga/) | **No licence is stated.** I checked the data service, the national data catalogue (data.overheid.nl) and the publisher's website ([onderzoek.amsterdam.nl](https://onderzoek.amsterdam.nl)). The data are public, but without a licence I don't have clear permission to share them. | `python scripts/fetch_excluded_data.py --only bbga`. The city says this data service will be retired; if it stops working, download the BBGA tables from onderzoek.amsterdam.nl. |
+| `results/rq1/ggd_amsterdam/gebied_analysis_frame.csv` | Made from the BBGA files above | It contains the BBGA district figures exactly as published. Only results calculated from them are included. | Recreated by `python scripts/ggd_amsterdam_crosscheck.py` |
+| `data/raw/nyc/nycha_development_data_book.csv` | NYC Housing Authority, [Development Data Book](https://data.cityofnewyork.us/resource/evjd-dqpz) (NYC Open Data) | It is covered by the NYC Open Data Terms of Use, not an open licence. I downloaded it for background but **did not use it in any analysis**, so there is no need to share it. | `python scripts/fetch_excluded_data.py --only nycha` |
 
 ## Licence
 
-The code in this repository is released under the [MIT License](LICENSE). The data in `data/raw/` remain under their providers' licences, listed above and in `data/sources.csv`. Derived datasets and results inherit the attribution requirements of the sources they are built from.
+The code in this repository is released under the [MIT License](LICENSE). The data in `data/raw/` stay under their providers' licences, listed above and in `data/sources.csv`. Files and results made from these data must give the same credit to their sources.
