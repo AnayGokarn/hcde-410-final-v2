@@ -2,24 +2,26 @@
 
 **Anay Gokarn** · Human Centered Design & Engineering, University of Washington · HCDE 410 final project, 2026
 
-This study looks at whether neighbourhoods with more social housing (homes rented below market price and given out based on need) have different health. It also asks whether health changed when the amount of social housing changed, and whether it matters if social housing is clustered together or spread out. It compares **London**, **Amsterdam** and **New York City** using free, public data from 2011–2022 on about 7,400 neighbourhoods (counting each neighbourhood once per year of data).
+Do neighbourhoods with more social housing (homes rented below market price and allocated according to need) have worse health? And if so, is that about the housing, or about who lives there? This project looks at that question in **London**, **Amsterdam** and **New York City**, using free, public data from 2011–2022 on about 7,400 neighbourhoods (each counted once for every year of data). It also asks whether health changed when the amount of social housing changed, and whether it matters if social housing is clustered together or spread out.
 
-The study looks at **neighbourhoods, not individual people**. It describes patterns. It does not show what living in social housing does to a person's health.
+Everything here is about **neighbourhoods, not individual people**. The study describes patterns; it can't tell you what living in social housing does to a person's health.
 
-> **Start here: [`final_report.ipynb`](final_report.ipynb).** This notebook is the main documentation. It contains the full report (introduction, background, research questions, methods, feedback received and how it was used, findings, discussion and limitations, reflection, conclusion and references), along with code that loads every table and figure. [`final_report.html`](final_report.html) is the same report with the code hidden, for reading in a web browser.
+> **Start here: [`final_report.ipynb`](final_report.ipynb).** This notebook is the main documentation. It holds the full report (introduction, background, research questions, methods, the feedback I received and how I used it, findings, discussion and limitations, reflection, conclusion and references), along with the code that loads every table and figure. If you'd rather read it in a browser, [`final_report.html`](final_report.html) is the same report with the code hidden.
 
 ## Main findings
 
-- **Before accounting for who lives there:** in all three cities, neighbourhoods with more social housing have worse health on every measure.
-- **After accounting for age, ethnicity, household type, population density and income:**
-  - **London:** the link remains. For every 10 extra percentage points of social housing, about 0.4 more people in every 100 report bad or very bad health. It held up under every check.
-  - **New York:** the link mostly disappears. Direct survey data for 42 large areas also show no clear link, so this does not seem to be caused by the estimated health data.
-  - **Amsterdam:** the data cannot give a clear answer.
-- **The type of health data matters.** In Amsterdam and New York, neighbourhood health numbers are estimated by a computer model, partly from residents' age, income and other traits. Adjusting for those same traits mostly just repeats what went into the model. In Amsterdam, these estimates also made the basic health gap clearly larger than a direct survey did; New York pointed the same way, but not clearly.
-- **Change over time (London, 2011→2021):** health changed along with the share of social housing, at the same rate as in the single-year comparison. So fixed features of places (such as buildings or reputation) do not explain the link.
-- **Clustering (London):** clustered social housing was not linked to worse health than spread-out social housing.
+Before accounting for who lives there, the pattern is the same in all three cities: neighbourhoods with more social housing have worse health on every measure.
 
-Overall, the evidence is most consistent with social-housing areas having worse health mainly because social housing is given to people with greater needs. Neighbourhood data cannot rule out some effect of the housing on its own tenants, and there is no sign that clustering social housing is harmful.
+Once age, ethnicity, household type, population density and income are taken into account, the cities part ways:
+- **In London, the link remains.** For every 10 extra percentage points of social housing, about 0.4 more people in every 100 report bad or very bad health, and that held up under every check I tried.
+- **In New York, it mostly disappears.** Direct survey data for 42 large areas also show no clear link, so this doesn't seem to be a quirk of the estimated health data.
+- **In Amsterdam, the data can't give a clear answer.**
+
+A big part of that difference is the health data itself. In Amsterdam and New York, neighbourhood health figures aren't counted directly; a computer model estimates them, partly from residents' age, income and other characteristics. Adjusting for those same characteristics mostly just repeats what went into the model. In Amsterdam, the estimates also made the basic health gap clearly larger than a direct survey did. New York pointed the same way, though not clearly.
+
+Looking at change over time in London (2011→2021), health moved with the share of social housing at the same rate I found when comparing areas in a single year, so fixed features of places, such as their buildings or reputation, don't explain the link. And in London, clustered social housing was no worse for health than spread-out social housing.
+
+Overall, the evidence is most consistent with social-housing areas having worse health mainly because social housing is given to people with greater needs. Neighbourhood data can't rule out some effect of the housing on its own tenants, but there's no sign that clustering social housing is harmful.
 
 ## What's in this repository
 
@@ -41,10 +43,10 @@ Overall, the evidence is most consistent with social-housing areas having worse 
 
 ## How to rerun the study
 
-There are three levels, depending on how much you want to check. Run every command from the main project folder.
+You can check the work at three levels, depending on how far you want to go. Run every command from the main project folder.
 
 ### 1. Set up (once)
-You need **Python 3.11 or newer** (tested on Python 3.13.7, Windows 11). No accounts or access keys are needed.
+You'll need **Python 3.11 or newer** (I tested on Python 3.13.7, Windows 11). No accounts or access keys are needed.
 
 ```bash
 python -m venv .venv
@@ -60,9 +62,9 @@ All the results are already saved in `results/`, so you can rebuild the report w
 python scripts/build_final_report.py     # runs the notebook and rewrites final_report.ipynb and final_report.html
 ```
 
-Or open `final_report.ipynb` in Jupyter (`jupyter lab`) or VS Code and choose **Restart Kernel and Run All**. The notebook must run from the main project folder, which is the default when you open it there. **Appendix B** recalculates the main results from the combined dataset and stops with an error if they don't match the saved results.
+Alternatively, open `final_report.ipynb` in Jupyter (`jupyter lab`) or VS Code and choose **Restart Kernel and Run All**. The notebook needs to run from the main project folder, which is the default if you open it from there. **Appendix B** recalculates the main results from the combined dataset and stops with an error if they don't match the saved ones.
 
-### 2b. Full rerun: from the original data to the report (most of the time is step 3, which takes 15–30 minutes)
+### 2b. Full rerun: from the original data to the report (most of the time goes on step 3, which takes 15–30 minutes)
 
 First, download the two datasets that can't be shared in this repository (see [Data not included](#data-not-included)):
 
@@ -71,7 +73,7 @@ python scripts/fetch_excluded_data.py --only bbga   # needed for the Amsterdam s
 python scripts/fetch_excluded_data.py --only nycha  # optional: not used in any analysis
 ```
 
-Then run the scripts **in this order**. Each step uses only `data/` and the results of earlier steps, and replaces its own files in `results/`:
+Then run the scripts **in this order**. Each one uses only `data/` and the results of earlier steps, and replaces its own files in `results/`:
 
 ```bash
 python scripts/build_dataset.py              # 1. clean and combine the original data into data/processed
@@ -92,16 +94,18 @@ python scripts/build_final_report.py         # 12. creates final_report.ipynb an
 ```
 
 ### 3. Checking the results
-- **Same results every time.** Every step that involves randomness uses a fixed starting value ("seed" 410). A full rerun with the package versions in `requirements.txt` should therefore reproduce the saved results. If you use git, `git status` or `git diff` after a full rerun shows any file that changed. A few files always change because they contain the run date or are regenerated in full: `results/rq1/rq1_full_tables.txt` (dates in the statistical output), the `.svg` figures (creation date), `documentation.html`, `final_report.ipynb` and `final_report.html`. Any other change in `results/` would mean a result is different.
-- **Main result check.** Appendix B of the report recalculates the main RQ1 results for every city and checks that they match `results/rq1/rq1_coefficients.csv`. It also checks the main numbers typed in the report's text against the result files.
-- **Downloading the original data again (optional).** The files in `data/raw/` were downloaded once, on 28 November 2026, from the web addresses in [`data/sources.csv`](data/sources.csv). To download the New York census data again, run `python scripts/fetch_acs_nyc.py`. It downloads about 650 MB of national files and keeps about 1.5 MB. Data providers sometimes revise published figures, so a fresh download may differ slightly from the saved files.
+Every step that involves randomness uses a fixed starting value (seed 410), so a full rerun with the package versions in `requirements.txt` should reproduce the saved results exactly. If you use git, `git status` or `git diff` will show you any file that changed. A few files always change, because they contain the run date or are rebuilt from scratch: `results/rq1/rq1_full_tables.txt` (dates in the statistical output), the `.svg` figures (creation date), `documentation.html`, `final_report.ipynb` and `final_report.html`. A change anywhere else in `results/` would mean a result is different.
+
+Appendix B of the report adds a second safety net. It recalculates the main RQ1 results for every city and checks them against `results/rq1/rq1_coefficients.csv`, and it checks the main numbers typed in the report's text against the result files.
+
+You don't need to download the original data again, but you can. The files in `data/raw/` were downloaded once, on 28 November 2026, from the web addresses in [`data/sources.csv`](data/sources.csv). To fetch the New York census data again, run `python scripts/fetch_acs_nyc.py`; it downloads about 650 MB of national files and keeps about 1.5 MB. Bear in mind that data providers sometimes revise published figures, so a fresh download may differ slightly from the saved files.
 
 ## What was measured, including the confounding variables (summary)
 
-Every analysis asks how a **health measure** (where a higher number means worse health) changes with the **share of social housing**, while accounting for other factors in steps. These are **confounding variables**: factors that affect both how much social housing an area has and its health, so they could make the two look linked when they are not. Report Section 4.3 explains why each one is included.
+Every analysis asks how a **health measure** (set up so that a higher number means worse health) changes with the **share of social housing**. Along the way, it accounts for **confounding variables**: factors that affect both how much social housing an area has and how healthy it is, and so could make the two look linked when they aren't. These are added in steps, and report Section 4.3 explains why each one is included:
 - **Model 0:** no adjustment.
 - **Model 1:** adds age (% aged 65+, % children), % from an ethnic minority, % living alone, and population density (people per square kilometre).
-- **Model 2** (main model): also adds income and % with low income.
+- **Model 2** (the main model): also adds income and % with low income.
 - **Model 3:** compares neighbourhoods only with others in the same borough or district.
 
 Larger neighbourhoods count for more, so that every resident counts equally. Report Section 4.3 defines every measure for each city, and [`data/data_dictionary.csv`](data/data_dictionary.csv) explains every column in the dataset.
@@ -116,7 +120,7 @@ Larger neighbourhoods count for more, so that every resident counts equally. Rep
 
 ## Data sources and licences
 
-All data are public and contain only neighbourhood totals. No information about individual people is used. The table summarises each data provider. [`data/sources.csv`](data/sources.csv) lists every dataset with its file name, web address, licence, whether it is included in this repository, and the date it was downloaded (28 November 2026).
+All the data are public and contain only neighbourhood totals; no information about individual people is used. The table below summarises each data provider, and [`data/sources.csv`](data/sources.csv) has the full list: every dataset with its file name, web address, licence, whether it's included in this repository, and the date it was downloaded (28 November 2026).
 
 | Provider | Data used | Licence or terms | Included here? |
 |---|---|---|---|
@@ -140,7 +144,7 @@ All data are public and contain only neighbourhood totals. No information about 
 
 ## Data not included
 
-Two original datasets, and one file made from them, are left out of the repository (they are listed in [`.gitignore`](.gitignore)). Running `python scripts/fetch_excluded_data.py` downloads them to the right place. I checked on 2 December 2026 that it produces exactly the files used in this analysis.
+Two of the original datasets, and one file made from them, aren't in the repository (they're listed in [`.gitignore`](.gitignore)). Running `python scripts/fetch_excluded_data.py` downloads them to the right place; I checked on 2 December 2026 that it produces exactly the files used in this analysis.
 
 | File(s) | Source | Why it isn't included | How to get it |
 |---|---|---|---|
@@ -150,4 +154,4 @@ Two original datasets, and one file made from them, are left out of the reposito
 
 ## Licence
 
-The code in this repository is released under the [MIT License](LICENSE). The data in `data/raw/` stay under their providers' licences, listed above and in `data/sources.csv`. Files and results made from these data must give the same credit to their sources.
+The code in this repository is released under the [MIT License](LICENSE). The data in `data/raw/` remain under their providers' licences, listed above and in `data/sources.csv`, and anything made from them needs to credit the same sources.

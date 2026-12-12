@@ -1,8 +1,8 @@
 # Amsterdam check: survey data (Amsterdam health service) vs model estimates (RIVM)
 
-**Question:** RIVM's neighbourhood estimates are built from residents' characteristics, so Amsterdam's adjusted result describes who lives there (see `../rivm_predictor_check.md`). Does directly surveyed data from the Amsterdam health service (GGD) tell a different story?
+RIVM's neighbourhood estimates are built from residents' characteristics, so Amsterdam's adjusted result mostly describes who lives there (see `../rivm_predictor_check.md`). This check asks whether directly surveyed data from the Amsterdam health service (GGD) tell a different story.
 
-Script: `scripts/ggd_amsterdam_crosscheck.py`. Files in this folder:
+The script is `scripts/ggd_amsterdam_crosscheck.py`. Files in this folder:
 
 | File | What it contains |
 |---|---|
@@ -13,6 +13,8 @@ Script: `scripts/ggd_amsterdam_crosscheck.py`. Files in this folder:
 
 ## The search (with a time limit)
 
+I gave myself a fixed amount of time to find direct survey data for areas inside Amsterdam. Here's what turned up:
+
 | Source | Result |
 |---|---|
 | National survey tables (CBS 85563NED, RIVM 50119NED) | Only cover whole cities and health-service regions. Nothing for areas inside Amsterdam. |
@@ -20,26 +22,17 @@ Script: `scripts/ggd_amsterdam_crosscheck.py`. Files in this folder:
 
 ## Are the district figures really separate from the RIVM estimates?
 
-I tested this rather than trusting the documentation. I compared each district's survey figure with the average of the RIVM estimates for the neighbourhoods inside it, weighted by population:
-
-- **Correlation:** 0.75–0.88 (they are related, but far from identical).
-- **Gap:** 2.7–4.1 percentage points apart on average, and up to 9.5–11.8 points.
-- **Exact matches:** only 0–23% of districts agree to within 0.5 points.
-
-So they are **the health service's own survey results, not RIVM's estimates added up.**
+Rather than take the documentation's word for it, I tested this. I compared each district's survey figure with the population-weighted average of the RIVM estimates for the neighbourhoods inside it. The two are related, with correlations of 0.75–0.88, but far from identical: they're 2.7–4.1 percentage points apart on average and up to 9.5–11.8 points apart, and only 0–23% of districts agree to within 0.5 points. So these really are **the health service's own survey results, not RIVM's estimates added up.**
 
 ## How it was done
 
-- **Matching areas:** each 2022 neighbourhood is assigned to a district based on where its centre point falls (8 of 481 go to the nearest district; the 2022 map has 481 areas because it includes two areas of open water as well as the 479 neighbourhoods in the dataset). The result matches the city's official 2022 district populations to within 2%.
-- **Districts left out:**
-  - Weesp and Driemond: Weesp joined Amsterdam after the 2022 boundaries used here.
-  - Sloterdijk Nieuw-West (about 1,100 residents) and Bijlmer-West (about 2,600): the health service publishes no results for them.
-  - That leaves **22 districts** (877,000 residents).
-- **The health measures are defined the same way in both sources** (adults 18+, 2022): poor self-rated health; overweight (body mass index of 25 or more); not meeting the exercise guideline; and high risk of anxiety or depression. Note that this uses *overweight including obesity*, not obesity alone.
-- **Comparison:**
-  - No adjustment;
-  - Adjusted: income, % low-income households, % aged 65+, % with a non-Western migration background.
-- **Uncertainty:** the difference between the two sources has a 95% range based on resampling 2,000 times.
+I assigned each 2022 neighbourhood to a district based on where its centre point falls. Eight of the 481 areas on the 2022 map go to the nearest district instead; the map has 481 areas because it includes two areas of open water as well as the 479 neighbourhoods in the dataset. The result matches the city's official 2022 district populations to within 2%.
+
+Three districts are left out. Weesp and Driemond joined Amsterdam after the 2022 boundaries used here, and the health service publishes no results for Sloterdijk Nieuw-West (about 1,100 residents) or Bijlmer-West (about 2,600). That leaves **22 districts**, home to 877,000 residents.
+
+The health measures are defined the same way in both sources (adults 18+, 2022): poor self-rated health; overweight (a body mass index of 25 or more); not meeting the exercise guideline; and high risk of anxiety or depression. Note that this uses *overweight including obesity*, not obesity alone.
+
+I compared the two sources with no adjustment and then adjusted for income, % low-income households, % aged 65+ and % with a non-Western migration background. The 95% range for the difference between them comes from resampling 2,000 times.
 
 ## Results
 
@@ -68,26 +61,20 @@ So they are **the health service's own survey results, not RIVM's estimates adde
 ## What it shows
 
 1. **The basic link is real in the survey data.** Across districts, more social housing goes with worse surveyed health on all four measures (+0.56 to +0.69 before adjustment).
-2. **The RIVM estimates make the basic gap look bigger.** For poor health, the link with RIVM is 0.24 stronger than with the survey, and the range does not include zero. Overweight shows the same (−0.14 [−0.33, −0.01]), and mental health nearly does. New York's PLACES estimates point the same way, but there none of the differences is clear. So the evidence that model estimates exaggerate how closely health follows social housing is **clear in Amsterdam and suggestive in New York**. A likely reason is that they estimate health from the same characteristics that determine who gets social housing.
-3. **After adjustment, the survey data show no clear link.** The survey results range from −0.38 to +0.06. But with only 22 districts, the ranges are about ±0.7 wide. They **cannot rule out a link as strong as London's** (0.55; the poor-health range reaches +0.81), and they can't confirm there is no link either.
-4. **RIVM again mostly repeats the adjustment factors** (91–97% explained, compared with 64–81% for the survey).
+2. **The RIVM estimates make the basic gap look bigger.** For poor health, the link with RIVM is 0.24 stronger than with the survey, and the range doesn't include zero. Overweight shows the same (−0.14 [−0.33, −0.01]), and mental health nearly does. New York's PLACES estimates point the same way, but none of the differences there is clear. So the evidence that model estimates exaggerate how closely health follows social housing is **clear in Amsterdam and suggestive in New York**. A likely reason is that the models estimate health from the same characteristics that determine who gets social housing.
+3. **After adjustment, the survey data show no clear link**, with results from −0.38 to +0.06. But with only 22 districts, the ranges are about ±0.7 wide. They **can't rule out a link as strong as London's** (0.55; the poor-health range reaches +0.81), and they can't confirm there's no link either.
+4. **RIVM again mostly repeats the adjustment factors**, which explain 91–97% of its differences, against 64–81% for the survey.
 
 ## Decision for the study
 
-The search for direct data was carried out, so the planned fallback applies, now with better support:
-
-- **Basic patterns:** Amsterdam contributes them, and the survey data support them.
-- **Adjusted comparison:** Amsterdam is reported as **inconclusive**.
-  - The RIVM neighbourhood result (about 0.3) reflects who lives there, by design.
-  - The district survey data lean towards no link but are too uncertain (22 areas) to decide.
-- **Finding across cities:** "model estimates can exaggerate the basic gap" is clear in Amsterdam (two of four measures) and points the same way, without being clear, in New York. The final report discusses this in Section 5.3.
+I carried out the search for direct data, so the fallback in my plan applies, and it now has better support. Amsterdam contributes the basic patterns, which the survey data back up. For the adjusted comparison, Amsterdam is reported as **inconclusive**: the RIVM neighbourhood result (about 0.3) reflects who lives there by design, and the district survey data lean towards no link but are too uncertain (22 areas) to decide. As a finding across cities, "model estimates can exaggerate the basic gap" is clear in Amsterdam (two of four measures) and points the same way in New York without being clear. The final report discusses this in Section 5.3.
 
 ## Limits
 
-- **Few areas.** Only 22 districts. The health service marks some results internally as uncertain, but the city database does not publish their ranges.
-- **Weighting not documented.** The survey figures come from the same 2022 national health survey that RIVM's model uses, so the years match. But the city database does not explain exactly how the health service weights its district figures.
+- **Few areas.** There are only 22 districts. The health service marks some results internally as uncertain, but the city database doesn't publish their ranges.
+- **Weighting isn't documented.** The survey figures come from the same 2022 national health survey that RIVM's model uses, so the years match, but the city database doesn't explain exactly how the health service weights its district figures.
 - **Combined factors.** The other factors are population-weighted averages of neighbourhood figures, not exact district figures.
-- **Licence.** The city database does not state a licence for these figures. So the original files, and `gebied_analysis_frame.csv` (which contains the district figures exactly as published), are **not included in the repository**. Run `python scripts/fetch_excluded_data.py --only bbga`, then this folder's script, to recreate them. See the main README, "Data not included".
+- **Licence.** The city database doesn't state a licence for these figures, so the original files, and `gebied_analysis_frame.csv` (which contains the district figures exactly as published), are **not included in the repository**. To recreate them, run `python scripts/fetch_excluded_data.py --only bbga` and then this folder's script. See "Data not included" in the main README.
 
 ## Technical notes
 

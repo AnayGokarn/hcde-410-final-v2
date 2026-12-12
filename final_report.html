@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bd7676a0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dbcafc53">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7815,7 +7815,7 @@ HCDE 410: Human-Centered Data Science (final project)<br/>
 <li><a href="#background">Background and related work</a></li>
 <li><a href="#rqs">Research questions and hypotheses</a></li>
 <li><a href="#methods">Methodology</a><ul>
-<li>4.1 Study design · 4.2 Data · 4.3 What was measured · 4.4 Preparing the data · 4.5 How each question was analysed · 4.6 Ethical and human-centred choices · 4.7 How the study built on the plan · 4.8 Feedback and how I used it</li>
+<li>4.1 Study design · 4.2 Data · 4.3 What I measured · 4.4 Preparing the data · 4.5 How I analysed each question · 4.6 Ethical and human-centred choices · 4.7 How the study built on the plan · 4.8 Feedback and how I used it</li>
 </ul>
 </li>
 <li><a href="#findings">Findings</a><ul>
@@ -7836,49 +7836,34 @@ HCDE 410: Human-Centered Data Science (final project)<br/>
 <li><a href="#appendix-c">Appendix C: Technical notes</a></li>
 <li><a href="#appendix-d">Appendix D: Glossary</a></li>
 </ul>
-<p><em>How to read this notebook.</em> The text is the report. The code cells load every table and figure from the <code>results/</code> folder. The scripts in <code>scripts/</code> create those results from the original data in <code>data/raw/</code>. Technical details are kept to Appendix C, and Appendix D explains the terms used.</p>
+<p><em>A note on reading this notebook.</em> The text is the report. The code cells simply load each table and figure from the <code>results/</code> folder, which the scripts in <code>scripts/</code> produce from the original data in <code>data/raw/</code>. I've kept the technical detail to Appendix C, and Appendix D explains the terms I use.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0827c770">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ea095817">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><a id="abstract"></a></p>
-<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><p>About 1.1 million homes in London, Amsterdam and New York City are social or public housing. These are homes rented below market price and given to people based on need. Statistics about the health of social-housing neighbourhoods are often used in news stories and policy debates. This study asks what those statistics really show.</p>
-<p>I used free, public data on about 7,400 neighbourhoods (counting each neighbourhood once per year of data, 2011–2022) to answer three questions:</p>
-<ol>
-<li>Do neighbourhoods with more social housing have worse health, once we account for who lives there (age, ethnicity, household type, population density and income)?</li>
-<li>When the amount of social housing in a neighbourhood changed, did its health change too?</li>
-<li>Does it matter whether social housing is clustered together or spread out?</li>
-</ol>
-<p><strong>What I found</strong></p>
-<ul>
-<li><strong>Before accounting for who lives there:</strong> in all three cities, neighbourhoods with more social housing have worse health on every measure.</li>
-<li><strong>After accounting for who lives there, the cities differ:</strong><ul>
-<li><strong>London:</strong> the link remains. For every 10 extra percentage points of social housing, about 0.4 more people in every 100 report bad or very bad health. This held up under every check I tried.</li>
-<li><strong>New York City:</strong> the link mostly disappears. Direct survey data for 42 large areas also show no clear link, so this does not seem to be caused by the estimated health data.</li>
-<li><strong>Amsterdam:</strong> the data cannot give a clear answer.</li>
-</ul>
-</li>
-<li><strong>The type of health data matters as much as the housing.</strong> In Amsterdam and New York, neighbourhood health numbers are not counted directly. A computer model estimates them, partly from residents' age, income and other traits. When I adjust for those same traits, the link shrinks almost automatically. In Amsterdam, the estimates also made the basic gap between social-housing areas and other areas clearly larger than the survey did; New York pointed the same way, but not clearly.</li>
-<li><strong>Change over time (London, 2011→2021):</strong> health moved with the share of social housing at the same rate as in the single-year comparison, so fixed features of places (such as buildings or reputation) do not explain the link.</li>
-<li><strong>Clustering (London):</strong> clustered social housing was not linked to worse health than spread-out social housing.</li>
-</ul>
-<p><strong>What it means.</strong> The evidence is consistent with social housing being linked to worse health mainly because it is given to people who already have greater health needs, though neighbourhood data cannot rule out an effect of the housing on its own tenants. It does not suggest that clustering social housing together makes neighbourhoods less healthy. All results describe <strong>neighbourhoods</strong>, not the individual people who live in them.</p>
+<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><p>About 1.1 million homes across London, Amsterdam and New York City are social or public housing: homes rented below market price and allocated according to need. Figures on the health of social-housing neighbourhoods turn up regularly in news coverage and policy debates, often with the suggestion that the housing itself is to blame. I wanted to know what those figures actually show.</p>
+<p>Using free, public data on about 7,400 neighbourhoods (each counted once for every year of data, 2011–2022), I asked three questions. First, do neighbourhoods with more social housing have worse health once you account for who lives there: their age, ethnicity, household type and income, and how densely populated the area is? Second, when the amount of social housing in a neighbourhood changed, did its health change with it? And third, does it matter whether social housing is clustered together or spread out?</p>
+<p>Before any adjustment, the answer to the first question is a clear yes. In all three cities, neighbourhoods with more social housing have worse health on every measure. Once I accounted for who lives there, the cities went their separate ways. In London the link held: for every 10 extra percentage points of social housing, about 0.4 more people in every 100 report bad or very bad health, and this survived every check I tried. In New York the link mostly disappeared, and direct survey data for 42 large areas also showed no clear link, so this doesn't seem to be a quirk of the data. Amsterdam couldn't give a clear answer.</p>
+<p>That difference turned out to be as much about the health data as about the housing. In Amsterdam and New York, neighbourhood health figures aren't counted directly. A statistical model estimates them, partly from residents' age, income and other characteristics, so when I adjust for those same characteristics the link shrinks almost automatically. In Amsterdam the estimates also made the basic gap between social-housing areas and other areas clearly larger than a direct survey did. New York pointed the same way, though not clearly.</p>
+<p>In London, health moved with the share of social housing between 2011 and 2021 at the same rate I found when comparing areas within a single year. That rules out fixed features of places, such as their buildings or reputation, as the explanation. And clustered social housing in London was no worse for health than spread-out social housing.</p>
+<p>Put together, the evidence is most consistent with social housing being linked to worse health mainly because it is given to people who already have greater health needs. Neighbourhood data can't rule out some effect of the housing on its own tenants, but nothing here suggests that clustering social housing makes neighbourhoods less healthy. Throughout, the results describe <strong>neighbourhoods</strong>, not the individual people who live in them.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8bcaa2df">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=78bc75e9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><a id="intro"></a></p>
-<h2 id="1.-Introduction">1. Introduction<a class="anchor-link" href="#1.-Introduction">¶</a></h2><h3 id="1.1-Why-this-matters,-and-to-whom">1.1 Why this matters, and to whom<a class="anchor-link" href="#1.1-Why-this-matters,-and-to-whom">¶</a></h3><p>Where people live has a large effect on their health. Affordable, stable and well-kept homes can lower stress. They reduce contact with hazards like damp, mould, pests and overcrowding, and they leave more money for food and healthcare [1–3]. Social housing is the main way cities try to provide this kind of home to people the private market does not serve. In the three cities studied here, it is a big part of everyday life:</p>
+<h2 id="1.-Introduction">1. Introduction<a class="anchor-link" href="#1.-Introduction">¶</a></h2><h3 id="1.1-Why-this-matters,-and-to-whom">1.1 Why this matters, and to whom<a class="anchor-link" href="#1.1-Why-this-matters,-and-to-whom">¶</a></h3><p>Where people live shapes their health. A home that is affordable, stable and in good repair lowers stress, keeps people away from damp, mould, pests and overcrowding, and leaves more money for food and healthcare [1–3]. Social housing is the main way cities try to offer that kind of home to people the private market doesn't serve, and in the three cities I studied it is a large part of everyday life:</p>
 <table>
 <thead>
 <tr>
@@ -7905,80 +7890,37 @@ HCDE 410: Human-Centered Data Science (final project)<br/>
 </tr>
 </tbody>
 </table>
-<p>Important decisions are being made about these homes right now. In London, social homes continue to be sold to tenants (the Right to Buy scheme) or demolished and rebuilt [29]. In New York, public-housing buildings are being moved to private management [17]. In the Netherlands, there is ongoing debate about how many homes housing corporations should keep, and for whom. Health statistics are part of these debates. If a neighbourhood with a lot of social housing has worse health, people read that in very different ways. Some see it as proof that estates are unhealthy and should be torn down or "mixed". Others see it as proof that residents' needs are not being met, or as a judgement about the residents themselves.</p>
-<p>The people most affected by how these numbers are read are <strong>tenants</strong>. They carry the stigma of "bad estate" stories, and their homes are at stake when redevelopment is decided. Other groups also need to read the numbers correctly:</p>
-<ul>
-<li><strong>city planners and housing providers</strong>, who choose between large estates and homes spread across many areas, or between rebuilding and repairing;</li>
-<li><strong>public-health departments</strong>, who decide where to place services;</li>
-<li><strong>researchers and the agencies that publish data</strong>, who increasingly use <em>estimated</em> neighbourhood health numbers without checking how they behave in studies like this one.</li>
-</ul>
-<h3 id="1.2-The-problem">1.2 The problem<a class="anchor-link" href="#1.2-The-problem">¶</a></h3><p>The basic pattern ("more social housing, worse health") fits several very different explanations:</p>
-<ul>
-<li>social housing might <strong>harm</strong> health, for example through poor repairs or concentrated poverty;</li>
-<li>it might <strong>protect</strong> health, through low rents and secure tenancies;</li>
-<li>or it might simply <strong>house people who already have greater health needs</strong>, because it is given out based on low income, disability and other needs. Researchers call this <em>selection</em>. When social housing increasingly goes to the poorest households over time, they call it <em>residualisation</em> [7, 8].</li>
-</ul>
-<p>Each explanation points to a different policy. Most existing studies look at one country, follow individual people rather than places, and rarely ask whether the <em>form</em> of social housing matters (large estates vs homes spread out). We do not yet know whether cities with very different approaches to social housing show different health patterns.</p>
-<h3 id="1.3-What-this-study-does">1.3 What this study does<a class="anchor-link" href="#1.3-What-this-study-does">¶</a></h3><p>This study compares three cities with very different approaches:</p>
-<ul>
-<li><strong>Amsterdam:</strong> a very large non-profit sector, mixed into ordinary, dense neighbourhoods built around cycling.</li>
-<li><strong>New York City:</strong> public housing grouped into large, ageing developments.</li>
-<li><strong>London:</strong> council and housing-association homes, from post-war estates to recent schemes that mix social and private homes.</li>
-</ul>
-<p>Within each city, I measure how much of the health gap remains once differences in <em>who lives there</em> are accounted for. I also test whether the answer depends on how neighbourhood health is measured. The study looks at <strong>neighbourhoods, not individual people</strong>, and it describes patterns rather than proving cause and effect. It cannot say what living in social housing does to a person's health. Making this clear, and not letting the numbers claim more than they can, is one of the main human-centred goals of this work.</p>
+<p>These homes are also the subject of decisions being made right now. In London, social homes are still being sold to tenants under the Right to Buy scheme, or demolished and rebuilt [29]. In New York, public-housing buildings are being handed over to private management [17]. In the Netherlands, there is an ongoing argument about how many homes housing corporations should keep, and who they should be for. Health statistics feed into all of these debates, and the same number can be read in very different ways. If social-housing neighbourhoods have worse health, some people take that as proof that estates are unhealthy and should be torn down or "mixed". Others take it as proof that residents' needs aren't being met, or, less kindly, as a judgement on the residents themselves.</p>
+<p>Tenants have the most at stake in how these numbers are read. They live with the stigma of "bad estate" stories, and it is their homes on the line when redevelopment is decided. But other people need to read the numbers correctly too: planners and housing providers choosing between large estates and scattered homes, or between rebuilding and repairing; public-health departments deciding where to put services; and the researchers and agencies who increasingly rely on <em>estimated</em> neighbourhood health figures without checking how they behave in studies like this one.</p>
+<h3 id="1.2-The-problem">1.2 The problem<a class="anchor-link" href="#1.2-The-problem">¶</a></h3><p>The basic pattern, more social housing and worse health, fits several very different stories. Social housing might <strong>harm</strong> health, through poor repairs or concentrated poverty. It might <strong>protect</strong> health, through low rents and secure tenancies. Or it might simply <strong>house people who already have greater health needs</strong>, because it is allocated on the basis of low income, disability and other needs. Researchers call this last process <em>selection</em>, and when social housing goes more and more to the poorest households over time, they call it <em>residualisation</em> [7, 8].</p>
+<p>Each story points to a different policy response. Yet most existing studies look at a single country, follow individual people rather than places, and rarely ask whether the <em>form</em> of social housing matters: whether it is concentrated in large estates or spread across many neighbourhoods. We don't yet know whether cities that approach social housing very differently also show different health patterns.</p>
+<h3 id="1.3-What-this-study-does">1.3 What this study does<a class="anchor-link" href="#1.3-What-this-study-does">¶</a></h3><p>I compared three cities that take strikingly different approaches. Amsterdam has a very large non-profit sector woven into ordinary, dense neighbourhoods built around cycling. New York's public housing is concentrated in large, ageing developments. London sits somewhere in between, with council and housing-association homes that range from post-war estates to recent schemes mixing social and private housing.</p>
+<p>Within each city, I measured how much of the health gap remains once differences in <em>who lives there</em> are taken into account, and I tested whether that answer depends on how neighbourhood health is measured. The study looks at <strong>neighbourhoods, not individual people</strong>, and it describes patterns rather than proving cause and effect, so it can't tell you what living in social housing does to a person's health. Being clear about that, and not letting the numbers claim more than they can, was one of my main human-centred goals.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=687db102">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0f2ccf49">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><a id="background"></a></p>
-<h2 id="2.-Background-and-Related-Work">2. Background and Related Work<a class="anchor-link" href="#2.-Background-and-Related-Work">¶</a></h2><h3 id="2.1-How-housing-affects-health">2.1 How housing affects health<a class="anchor-link" href="#2.1-How-housing-affects-health">¶</a></h3><p>Housing affects health in several ways [1, 3]:</p>
-<ul>
-<li><strong>physical conditions:</strong> damp, pests, overcrowding;</li>
-<li><strong>affordability:</strong> how much money is left after rent;</li>
-<li><strong>stability:</strong> the risk of eviction and how secure a tenancy is;</li>
-<li><strong>the neighbourhood:</strong> safety, services, and how easy it is to walk around.</li>
-</ul>
-<p>Krieger and Higgins argue that housing is a core public-health issue [1]. Reviews of many studies find that improving the homes of people in poor housing tends to improve their health, especially mental and breathing-related health. However, the evidence is often weak [2, 3].</p>
-<p><strong>How this shaped my study.</strong> For social housing, these effects can pull in opposite directions. Low rents and secure tenancies should help health. Poor building conditions and concentrated poverty could hurt it. The overall result could be close to zero, and it could differ between cities. That is why my third question asks about the <em>type</em> of social housing instead of treating all social housing as the same.</p>
-<h3 id="2.2-What-we-know-about-public-and-social-housing">2.2 What we know about public and social housing<a class="anchor-link" href="#2.2-What-we-know-about-public-and-social-housing">¶</a></h3><ul>
-<li><strong>United States.</strong> Fenelon and colleagues compared current public-housing residents with people who would move into public housing within the next two years. The current residents were <em>less</em> likely to report poor health or serious psychological distress [4]. On the other hand, children in New York's public housing have the highest asthma rates of any housing type in the city [5].</li>
-<li><strong>Moving to Opportunity.</strong> In this US experiment, families in public housing were randomly offered vouchers to move to lower-poverty neighbourhoods. Those who were offered vouchers later had lower rates of severe obesity and diabetes [6]. This suggests that the neighbourhood around public housing matters, not just the home itself.</li>
-<li><strong>United Kingdom.</strong> Over several decades, social housing in the UK has gone more and more to the lowest-income and most disadvantaged households [7, 8]. That alone would make social-housing areas look less healthy.</li>
-</ul>
-<p><strong>How this shaped my study.</strong> My first proposal had one hypothesis: neighbourhoods with more public housing would be healthier. Reading these studies changed my mind. Because social housing goes to people based on need, I now expected social-housing areas to look less healthy at first, for reasons that say nothing about the housing itself. That led to separate hypotheses for the results <em>before</em> and <em>after</em> accounting for who lives there (Section 3). It also led to a step-by-step design, adding one group of factors at a time (Section 4.5).</p>
-<h3 id="2.3-Mixing-social-and-private-housing">2.3 Mixing social and private housing<a class="anchor-link" href="#2.3-Mixing-social-and-private-housing">¶</a></h3><p>All three cities aim to mix social and private homes in the same areas, hoping this reduces the harms of concentrated poverty. However, reviews find that the benefits of mixing are unclear and often overstated [9]. Studies from the Netherlands and Sweden find that mixing housing types does not automatically mix people socially or improve life for low-income households [10].</p>
-<p><strong>How this shaped my study.</strong> My third question tests clustering directly with a measurable indicator. I wrote the hypothesis so that the data could prove wrong the idea that the spread-out Amsterdam approach is better.</p>
-<h3 id="2.4-Walking,-cycling-and-the-built-environment">2.4 Walking, cycling and the built environment<a class="anchor-link" href="#2.4-Walking,-cycling-and-the-built-environment">¶</a></h3><p>People are much more physically active in neighbourhoods that make walking easy [11]. High cycling rates in the Netherlands are linked to safe, connected bike lanes [12]. I planned an optional extra test of whether bike infrastructure changes the link between social housing and physical activity. I did not complete it (Section 4.7).</p>
-<h3 id="2.5-Measurement-choices-and-pitfalls-when-studying-neighbourhoods">2.5 Measurement choices and pitfalls when studying neighbourhoods<a class="anchor-link" href="#2.5-Measurement-choices-and-pitfalls-when-studying-neighbourhoods">¶</a></h3><ul>
-<li><strong>Estimated health data.</strong> In New York (by the US Centers for Disease Control and Prevention's PLACES project) and Amsterdam (by RIVM, the Dutch National Institute for Public Health and the Environment), neighbourhood health numbers are estimated by a statistical model from survey data and residents' characteristics. They are not measured directly [13–15, 23]. This can hide a link with housing, or create one.</li>
-<li><strong>Neighbourhoods are not individuals.</strong> A pattern across neighbourhoods does not tell us about any single person. Assuming it does is called the <em>ecological fallacy</em> [18].</li>
-<li><strong>Results can depend on how areas are drawn.</strong> Larger or differently shaped areas can give different results [19].</li>
-<li><strong>Neighbouring areas are similar.</strong> Ignoring this makes results look more certain than they are [20, 21].</li>
-<li><strong>A strength: self-rated health is a good measure.</strong> How people rate their own health strongly predicts how long they live [22]. This supports using it as the main measure, which all three cities have.</li>
-</ul>
-<p><strong>How this shaped my study.</strong> Each pitfall led to a design choice:</p>
-<ul>
-<li>I compare results within each city rather than between cities.</li>
-<li>I describe findings at the neighbourhood level throughout.</li>
-<li>I run extra checks that account for neighbouring areas.</li>
-<li>Most importantly, I compare the estimated health numbers with directly surveyed data (Sections 4.5 and 5.3).</li>
-</ul>
-<h3 id="2.6-Human-centred-data-science">2.6 Human-centred data science<a class="anchor-link" href="#2.6-Human-centred-data-science">¶</a></h3><p>This project also draws on human-centred data science. That approach treats data as made by people, about people, for a purpose, and asks analysts to think about how data were produced and who an analysis affects [26]. Two ideas shaped my work most:</p>
-<ul>
-<li>asking <em>who is counted and who is missing</em> in a dataset, and how the categories used carry values [27];</li>
-<li>documenting where each dataset comes from and how it was made [28].</li>
-</ul>
-<p>Section 7 reflects on how these ideas played out.</p>
+<h2 id="2.-Background-and-Related-Work">2. Background and Related Work<a class="anchor-link" href="#2.-Background-and-Related-Work">¶</a></h2><h3 id="2.1-How-housing-affects-health">2.1 How housing affects health<a class="anchor-link" href="#2.1-How-housing-affects-health">¶</a></h3><p>Housing affects health through several routes at once: its physical condition (damp, pests, overcrowding), how affordable it is, how secure the tenancy is, and the neighbourhood around it, including safety, local services and how easy it is to get around on foot [1, 3]. Krieger and Higgins make the case that housing is a core public-health issue [1], and reviews of many studies find that improving the homes of people in poor housing tends to improve their health, especially their mental and respiratory health, although the evidence is often weak [2, 3].</p>
+<p>For social housing, these routes can pull in opposite directions. Low rents and secure tenancies should help, while poor building conditions and concentrated poverty could hurt. The overall effect might be close to zero, and it might differ from city to city. That is why my third question asks about the <em>type</em> of social housing rather than treating it all as one thing.</p>
+<h3 id="2.2-What-we-know-about-public-and-social-housing">2.2 What we know about public and social housing<a class="anchor-link" href="#2.2-What-we-know-about-public-and-social-housing">¶</a></h3><p>The evidence from the United States is mixed. Fenelon and colleagues compared current public-housing residents with people who would move into public housing within the next two years, and found that the current residents were <em>less</em> likely to report poor health or serious psychological distress [4]. Yet children in New York's public housing have the highest asthma rates of any housing type in the city [5]. The Moving to Opportunity experiment randomly offered families in public housing vouchers to move to lower-poverty neighbourhoods, and those offered vouchers later had lower rates of severe obesity and diabetes [6], a sign that the neighbourhood around public housing matters, not just the home. In the UK, meanwhile, social housing has gone more and more to the lowest-income and most disadvantaged households over several decades [7, 8]. That alone would make social-housing areas look less healthy.</p>
+<p>This reading changed my thinking. My first proposal had a single hypothesis: neighbourhoods with more public housing would be healthier. Once I understood that social housing goes to people based on need, I expected social-housing areas to look <em>less</em> healthy at first, for reasons that say nothing about the housing itself. That led me to write separate hypotheses for the results before and after accounting for who lives there (Section 3), and to build the analysis up step by step, adding one group of factors at a time (Section 4.5).</p>
+<h3 id="2.3-Mixing-social-and-private-housing">2.3 Mixing social and private housing<a class="anchor-link" href="#2.3-Mixing-social-and-private-housing">¶</a></h3><p>All three cities try to mix social and private homes in the same areas, hoping to soften the harms of concentrated poverty. Reviews, though, find the benefits of mixing unclear and often overstated [9], and studies from the Netherlands and Sweden show that mixing housing types doesn't automatically mix people socially or improve life for low-income households [10]. My third question tests clustering directly, and I wrote the hypothesis so that the data could show the spread-out Amsterdam approach <em>wasn't</em> better.</p>
+<h3 id="2.4-Walking,-cycling-and-the-built-environment">2.4 Walking, cycling and the built environment<a class="anchor-link" href="#2.4-Walking,-cycling-and-the-built-environment">¶</a></h3><p>People are much more physically active in neighbourhoods that are easy to walk around [11], and the high cycling rates in the Netherlands go hand in hand with safe, connected bike lanes [12]. I planned an optional extra test of whether bike infrastructure changes the link between social housing and physical activity, but I didn't get to it (Section 4.7).</p>
+<h3 id="2.5-Measurement-choices-and-pitfalls-when-studying-neighbourhoods">2.5 Measurement choices and pitfalls when studying neighbourhoods<a class="anchor-link" href="#2.5-Measurement-choices-and-pitfalls-when-studying-neighbourhoods">¶</a></h3><p>Studying neighbourhoods brings its own traps. The biggest one for this project is that in New York and Amsterdam, neighbourhood health figures are estimated rather than measured. The US Centers for Disease Control and Prevention's PLACES project and RIVM, the Dutch National Institute for Public Health and the Environment, both use statistical models that combine survey data with residents' characteristics [13–15, 23]. That can hide a link with housing, or create one.</p>
+<p>The other pitfalls are better known. A pattern across neighbourhoods says nothing certain about any one person, and assuming it does is called the <em>ecological fallacy</em> [18]. Results can change depending on how area boundaries are drawn [19]. And because neighbouring areas tend to resemble each other, ignoring that similarity makes results look more certain than they are [20, 21]. On the positive side, self-rated health, which all three cities collect, is a good measure: how people rate their own health strongly predicts how long they live [22].</p>
+<p>Each of these shaped a design choice. I compare results within each city rather than across cities, I describe findings at the neighbourhood level throughout, and I ran extra checks that account for neighbouring areas. Most importantly, I compared the estimated health figures with directly surveyed data (Sections 4.5 and 5.3).</p>
+<h3 id="2.6-Human-centred-data-science">2.6 Human-centred data science<a class="anchor-link" href="#2.6-Human-centred-data-science">¶</a></h3><p>Finally, the project draws on human-centred data science, which treats data as made by people, about people, for a purpose, and asks analysts to think about how data were produced and who an analysis affects [26]. Two ideas from that tradition shaped my work most: asking <em>who is counted and who is missing</em> in a dataset, and how its categories carry values [27]; and documenting where each dataset comes from and how it was made [28]. I come back to both in the reflection (Section 7).</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=340b21a8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f0131cb9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8010,7 +7952,7 @@ HCDE 410: Human-Centered Data Science (final project)<br/>
 </tr>
 </tbody>
 </table>
-<p>Before running any analysis, I turned each question into a hypothesis that the data could prove wrong. These were written in the study plan:</p>
+<p>Before running any analysis, I turned each question into a hypothesis that the data could prove wrong, and wrote them into the study plan:</p>
 <table>
 <thead>
 <tr>
@@ -8046,22 +7988,20 @@ HCDE 410: Human-Centered Data Science (final project)<br/>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a4ddf61b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9eaa0b3f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><a id="methods"></a></p>
-<h2 id="4.-Methodology">4. Methodology<a class="anchor-link" href="#4.-Methodology">¶</a></h2><h3 id="4.1-Study-design,-and-why-I-chose-it">4.1 Study design, and why I chose it<a class="anchor-link" href="#4.1-Study-design,-and-why-I-chose-it">¶</a></h3><p>The study has three parts, one for each question. Each builds on the last.</p>
-<ol>
-<li><strong>Comparing neighbourhoods within each city at one point in time (RQ1).</strong> I compare neighbourhoods <em>within</em> each city, not across cities, because each country measures health differently. This also gives hundreds or thousands of neighbourhoods per city instead of just three cities. To compare the <em>strength</em> of the link across cities, I put every measure on a common scale (explained in Section 5.1).</li>
-<li><strong>Comparing each neighbourhood with itself over time (RQ2).</strong> Comparing the same place in 2011 and 2021 removes the influence of things about a place that do not change, such as its buildings, layout or reputation. These things are hard to measure and could otherwise bias the first part.</li>
-<li><strong>Clustered vs spread-out social housing (RQ3).</strong> Testing whether the link differs where social housing is grouped together.</li>
-</ol>
-<p><strong>Why neighbourhood data rather than data on individual people?</strong> Data that link individual people's health and housing exist in some countries. However, they require special access that was not possible for this project, and they carry much greater privacy risks. Neighbourhood totals published by statistics agencies are free, protect privacy, and can be compared across cities. The cost is that the study can only make claims about neighbourhoods, and the report is written to respect that limit (Section 4.6).</p>
-<p><strong>Why add factors one step at a time?</strong> Instead of reporting one final "adjusted" number, I add groups of factors step by step (Models 0 to 3, described in Section 4.3). This <em>shows</em> how much of the gap each group explains. It makes the "who gets social housing" explanation visible, and lets readers see how the conclusion depends on each choice.</p>
-<p><strong>Tools:</strong> Python, with the <code>pandas</code>, <code>numpy</code>, <code>statsmodels</code>, PySAL (<code>libpysal</code>, <code>esda</code>, <code>spreg</code>), <code>shapely</code> and <code>matplotlib</code> packages. Exact versions are listed in <code>requirements.txt</code>.</p>
-<h3 id="4.2-Data">4.2 Data<a class="anchor-link" href="#4.2-Data">¶</a></h3><p>All data are public and contain only neighbourhood totals, never information about individual people. The original files are stored unchanged in <code>data/raw/</code>. One script (<code>scripts/build_dataset.py</code>) cleans them and combines them into a single table, <code>data/processed/housing_health_combined.csv</code> (also available as an Excel file with extra sheets explaining every column, every source and what was excluded). The table has one row for each neighbourhood in each year of data.</p>
+<h2 id="4.-Methodology">4. Methodology<a class="anchor-link" href="#4.-Methodology">¶</a></h2><h3 id="4.1-Study-design,-and-why-I-chose-it">4.1 Study design, and why I chose it<a class="anchor-link" href="#4.1-Study-design,-and-why-I-chose-it">¶</a></h3><p>The study has three parts, one for each question, and each builds on the last.</p>
+<p>The first part (RQ1) compares neighbourhoods <em>within</em> each city at a single point in time. I didn't compare the cities directly, because each country measures health differently. Working within cities also gives me hundreds or thousands of neighbourhoods each, rather than a sample of three. To compare how <em>strong</em> the link is across cities, I put every measure on a common scale, which I explain at the start of Section 5.</p>
+<p>The second part (RQ2) compares each London neighbourhood with itself in 2011 and 2021. Looking at change within the same place strips out anything about it that stays fixed, such as its buildings, layout or reputation. These things are hard to measure and could otherwise bias the first part.</p>
+<p>The third part (RQ3) asks whether the link is different where social housing is clustered together.</p>
+<p>I used neighbourhood data rather than data on individuals for both practical and ethical reasons. Some countries do link individual people's health and housing records, but access requires approvals that weren't possible for this project, and those records carry much greater privacy risks. Neighbourhood totals from statistics agencies are free, protect privacy and can be compared across cities. The trade-off is that I can only make claims about neighbourhoods, and I've tried to write the whole report with that limit in mind (Section 4.6).</p>
+<p>Rather than reporting a single "adjusted" number, I add groups of factors one step at a time (Models 0 to 3, set out in Section 4.3). This lets readers <em>see</em> how much of the gap each group explains, makes the "who gets social housing" explanation visible, and shows how the conclusion depends on each choice.</p>
+<p>All the analysis is in Python, using <code>pandas</code>, <code>numpy</code>, <code>statsmodels</code>, PySAL (<code>libpysal</code>, <code>esda</code>, <code>spreg</code>), <code>shapely</code> and <code>matplotlib</code>. Exact versions are listed in <code>requirements.txt</code>.</p>
+<h3 id="4.2-Data">4.2 Data<a class="anchor-link" href="#4.2-Data">¶</a></h3><p>Every dataset is public and contains only neighbourhood totals, never information about individuals. The original files sit unchanged in <code>data/raw/</code>, and a single script (<code>scripts/build_dataset.py</code>) cleans them and combines them into one table, <code>data/processed/housing_health_combined.csv</code>, with one row per neighbourhood per year. There is also an Excel version with extra sheets describing every column, every source and everything that was excluded.</p>
 <table>
 <thead>
 <tr>
@@ -8098,11 +8038,11 @@ HCDE 410: Human-Centered Data Science (final project)<br/>
 </tr>
 </tbody>
 </table>
-<p>Every dataset is listed in <code>data/sources.csv</code> with its web address, licence, download date, and whether it is included in the repository. The README summarises this.</p>
+<p><code>data/sources.csv</code> lists every dataset with its web address, licence, download date and whether it is included in the repository, and the README summarises it.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=bc8cec2e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=2486d89a">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -8196,13 +8136,13 @@ HCDE 410: Human-Centered Data Science (final project)<br/>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=84821b5d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f821fd5c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="4.3-What-was-measured">4.3 What was measured<a class="anchor-link" href="#4.3-What-was-measured">¶</a></h3><p>Every analysis has the same basic shape. It asks how a <strong>health measure</strong> changes with the <strong>share of social housing</strong>, while accounting for <strong>other factors</strong> that could explain the link. These factors are added step by step.</p>
-<p><strong>Health measures.</strong> All are written so that <strong>a higher number means worse health</strong>. Each is a percentage of adults (in London, of all residents).</p>
+<h3 id="4.3-What-I-measured">4.3 What I measured<a class="anchor-link" href="#4.3-What-I-measured">¶</a></h3><p>Every analysis has the same basic shape: it asks how a <strong>health measure</strong> changes with the <strong>share of social housing</strong>, while accounting for <strong>other factors</strong> that could explain the link.</p>
+<p>All the health measures are set up so that <strong>a higher number means worse health</strong>. Each is a percentage of adults (in London, of all residents).</p>
 <table>
 <thead>
 <tr>
@@ -8239,7 +8179,7 @@ HCDE 410: Human-Centered Data Science (final project)<br/>
 </tr>
 </tbody>
 </table>
-<p><strong>Share of social housing</strong> (the main thing being studied).</p>
+<p>The share of social housing, the main thing being studied, is defined slightly differently in each city:</p>
 <table>
 <thead>
 <tr>
@@ -8258,7 +8198,7 @@ HCDE 410: Human-Centered Data Science (final project)<br/>
 </tr>
 </tbody>
 </table>
-<p><strong>Other factors (confounding variables), added step by step.</strong> These are factors that could affect both how much social housing an area has and its health, and so could make the two look linked when they are not.</p>
+<p>The other factors are <strong>confounding variables</strong>: things that could affect both how much social housing an area has and how healthy it is, and so could make the two look linked when they aren't. I add them in steps:</p>
 <table>
 <thead>
 <tr>
@@ -8295,7 +8235,7 @@ HCDE 410: Human-Centered Data Science (final project)<br/>
 </tr>
 </tbody>
 </table>
-<p><strong>Extra measures used in specific checks.</strong></p>
+<p>Some of the checks needed extra measures:</p>
 <table>
 <thead>
 <tr>
@@ -8330,79 +8270,23 @@ HCDE 410: Human-Centered Data Science (final project)<br/>
 </tr>
 </tbody>
 </table>
-<p>Because definitions differ between countries, I compare how <em>strong</em> the link is within each city, never the actual levels across cities. Every column in the dataset is explained in <code>data/data_dictionary.csv</code>.</p>
-<h3 id="4.4-Preparing-the-data">4.4 Preparing the data<a class="anchor-link" href="#4.4-Preparing-the-data">¶</a></h3><ul>
-<li><strong>Original data kept unchanged.</strong> Every download is stored exactly as received. All cleaning happens in code, so every change can be checked.</li>
-<li><strong>Excluded neighbourhoods are marked, not deleted.</strong> I left out neighbourhoods with fewer than 500 residents, no households, or missing housing or health data. They stay in the dataset with a note explaining why. This leaves out 0% of London's residents, about 2.2% of Amsterdam's and 0.2–0.3% of New York's. I report the number of <em>people</em> left out, not just the number of areas, to show who each choice excludes.</li>
-<li><strong>Impossible values.</strong> In 8 cases a percentage was above 100%. One (100.8%) was a rounding issue and was capped at 100%. The other seven (124–568%) were clearly errors in the source data and were set to missing. Each change is recorded in the dataset's <code>data_quality_note</code> column.</li>
-<li><strong>Missing income.</strong> A further 1 Amsterdam neighbourhood and 13 New York tracts have no income figure. They drop out of the RQ1 models, so every model for a city uses exactly the same areas (360 and 2,191 rather than the 361 and 2,204 in Table 1).</li>
-<li><strong>Changing boundaries</strong> (needed for RQ2):<ul>
-<li><strong>London:</strong> official lookup tables link the 2011 and 2021 areas (982 matched areas).</li>
-<li><strong>Amsterdam:</strong> neighbourhood codes are the same in 2016 and 2022.</li>
-<li><strong>New York:</strong> official Census files link the 2010 and 2020 tracts (2,152 matched areas). Tiny overlaps of less than 5% of an area were ignored.</li>
-</ul>
-</li>
-</ul>
-<h3 id="4.5-How-each-question-was-analysed">4.5 How each question was analysed<a class="anchor-link" href="#4.5-How-each-question-was-analysed">¶</a></h3><p><strong>RQ1: is social housing linked to health?</strong></p>
-<ul>
-<li><strong>Which data:</strong> the most recent year in each city: London 2021 (1,002 areas), Amsterdam 2022 (360 neighbourhoods), New York 2022 (2,191 tracts).</li>
-<li><strong>Method:</strong> a regression, a standard statistical method that measures how one thing changes with another while holding other factors constant. Larger neighbourhoods count for more, so that every <em>resident</em> counts equally rather than every area. I report the results in two ways: on a common scale that allows comparison between cities (Section 5.1), and in percentage points.</li>
-<li><strong>Neighbouring areas:</strong> I tested whether nearby neighbourhoods have similar results that the main model misses, and re-ran the analysis with methods that account for this.</li>
-</ul>
-<p><strong>Is the health data itself shaping the results?</strong> I added three checks after seeing the first results (Section 5.3 explains why):</p>
-<ol>
-<li><strong>What goes into the Amsterdam estimates?</strong> I read the method behind the RIVM health estimates, and tested whether adding home ownership changes the result.</li>
-<li><strong>New York survey check:</strong> I ran the same analysis using directly surveyed health data (the NYC Community Health Survey) and the estimated data, on the same 42 areas.</li>
-<li><strong>Amsterdam survey check:</strong> the same comparison using the Amsterdam health service's own survey (22 districts).</li>
-</ol>
-<p><strong>How solid is the London result?</strong> London is the only city where health is counted directly, so I tested its result the hardest. Each check changed one thing:</p>
-<ul>
-<li>how social housing is defined (council vs housing association);</li>
-<li>whether areas are weighted by population, and whether unusual areas are removed;</li>
-<li>adding education, type of job, and an official income-deprivation measure;</li>
-<li>using a broader health measure;</li>
-<li>using whole boroughs instead of small areas;</li>
-<li>using the 2011 Census, from before COVID-19.</li>
-</ul>
-<p><strong>RQ2: change over time (London).</strong> I compared each of 982 London areas in 2011 and 2021. I asked whether areas where the social-housing share changed also saw health change, while accounting for changes in the other factors. The change in share was split into two parts:</p>
-<ul>
-<li>social homes gained or lost;</li>
-<li>the total number of households growing or shrinking.</li>
-</ul>
-<p>If both parts have the same link with health, the link behaves like a difference between the people in social homes and the people in other homes. It would then not be tied to the number of social homes or to the buildings themselves. Neighbourhood data cannot tell whether that difference comes from <em>who is housed</em> or from the housing's effect on its own tenants.</p>
-<p><strong>RQ3: clustered vs spread-out social housing.</strong> I used standard measures of geographic clustering to find areas where high-share neighbourhoods sit next to each other [20, 24]. In London, I then tested three things [25]:</p>
-<ul>
-<li>whether neighbours' social housing matters once a neighbourhood's own share is known;</li>
-<li>whether the link differs inside clusters;</li>
-<li>whether high-share areas inside and outside clusters differ in health.</li>
-</ul>
-<p><strong>Uncertainty.</strong> I ran many analyses, so I focus on how big each link is, how certain it is, and whether different checks agree. I do not simply count how many results pass a statistical test. Appendix C gives the technical details of every method.</p>
-<h3 id="4.6-Ethical-and-human-centred-choices">4.6 Ethical and human-centred choices<a class="anchor-link" href="#4.6-Ethical-and-human-centred-choices">¶</a></h3><p>I set out these choices in the study plan, and they shaped the analysis, not just the write-up.</p>
-<ul>
-<li><p><strong>Avoiding stigma.</strong> Social-housing communities are often shown in a negative light, and I expected the basic results to look unflattering. So the report always shows results before and after adjustment side by side. It explains patterns through how housing is allocated and funded, not through residents' behaviour. It <strong>does not rank or name "worst" neighbourhoods</strong>: the maps show where social housing is clustered, never which areas have the worst health.</p>
-</li>
-<li><p><strong>Neighbourhoods, not people.</strong> Every finding is written as "neighbourhoods with more social housing…", never "social-housing residents…".</p>
-</li>
-<li><p><strong>Being honest about estimated data.</strong> Tables and figures say which health numbers are estimates. When the first results suggested those estimates might be driving the conclusions, I investigated rather than adding a footnote (Section 5.3).</p>
-</li>
-<li><p><strong>Privacy.</strong> I used only public data that contain neighbourhood totals. No data on individual people were used or created.</p>
-</li>
-<li><p><strong>Respecting data licences.</strong> I checked each source's licence. Two datasets do not have an open licence: the City of Amsterdam's district health figures, and a New York housing dataset that I ended up not using. These are <strong>not shared in the repository</strong>. Instead, a script downloads them from the original publisher. A file built from the Amsterdam data is also left out.</p>
-</li>
-<li><p><strong>Counting people equally.</strong> Larger neighbourhoods count for more, so results represent residents rather than areas of very different sizes.</p>
-</li>
-<li><p><strong>Being open about AI use.</strong> I used an AI assistant (Claude, by Anthropic) throughout this project:</p>
-<ul>
-<li>to find and read the method documents and data sources, and to identify what goes into each health-estimate model;</li>
-<li>to write and run the data-preparation and analysis scripts in <code>scripts/</code>;</li>
-<li>to help draft and revise the text of this report and the README files, including rewriting them in plain language, and to review the documents for errors.</li>
-</ul>
-<p>I made the decisions about the questions, the hypotheses, the design and what to claim, and I treated the AI's output as something to check rather than trust. Every claim about how the data are made is cited to its original source. Every number comes from a script that anyone can rerun from the original data (Appendix A), and Appendix B re-checks the main result inside this notebook.</p>
-</li>
-<li><p><strong>Not over-generalising.</strong> Three wealthy Western cities do not represent social housing worldwide, and I say so wherever I generalise.</p>
-</li>
-</ul>
-<h3 id="4.7-How-the-study-built-on-the-plan">4.7 How the study built on the plan<a class="anchor-link" href="#4.7-How-the-study-built-on-the-plan">¶</a></h3><p>This report builds directly on my Final Project study plan (<code>proposal.ipynb</code>). The research questions and hypotheses did not change. The table compares what I planned with what I did.</p>
+<p>Because definitions differ between countries, I only compare how <em>strong</em> the link is within each city, never the actual levels across cities. Every column in the dataset is defined in <code>data/data_dictionary.csv</code>.</p>
+<h3 id="4.4-Preparing-the-data">4.4 Preparing the data<a class="anchor-link" href="#4.4-Preparing-the-data">¶</a></h3><p>I kept every download exactly as received and did all the cleaning in code, so every change can be traced. Neighbourhoods with fewer than 500 residents, no households, or missing housing or health data were left out of the analysis. Rather than deleting them, I marked them in the dataset with a note saying why. This excludes none of London's residents, about 2.2% of Amsterdam's and 0.2–0.3% of New York's. I report the number of <em>people</em> left out, not just the number of areas, because that shows who each choice affects.</p>
+<p>A handful of values were impossible. In 8 cases a percentage was above 100%. One of them (100.8%) was a rounding issue, which I capped at 100%; the other seven (124–568%) were clearly errors in the source data, so I set them to missing. Each change is recorded in the dataset's <code>data_quality_note</code> column. A further 1 Amsterdam neighbourhood and 13 New York tracts have no income figure, so they drop out of the RQ1 models. That way every model for a city uses exactly the same areas: 360 and 2,191, rather than the 361 and 2,204 in Table 1.</p>
+<p>Comparing years for RQ2 meant dealing with changing boundaries. In London, official lookup tables link the 2011 and 2021 areas, giving 982 matched areas. Amsterdam's neighbourhood codes are the same in 2016 and 2022. In New York, official Census files link the 2010 and 2020 tracts, giving 2,152 matched areas; I ignored tiny overlaps of less than 5% of an area.</p>
+<h3 id="4.5-How-I-analysed-each-question">4.5 How I analysed each question<a class="anchor-link" href="#4.5-How-I-analysed-each-question">¶</a></h3><p>For <strong>RQ1</strong>, I used the most recent year in each city: London 2021 (1,002 areas), Amsterdam 2022 (360 neighbourhoods) and New York 2022 (2,191 tracts). The method is regression, a standard technique that measures how one thing changes with another while holding other factors constant. Larger neighbourhoods count for more, so that every <em>resident</em> counts equally rather than every area. I report results both on the common scale and in percentage points. I also tested whether neighbouring areas had similar results that the main model was missing, and re-ran the analysis with methods that allow for this.</p>
+<p>After seeing the first results, I added three checks on whether <strong>the health data itself was shaping the results</strong> (Section 5.3 explains why). I read the method behind Amsterdam's RIVM estimates and tested whether adding home ownership changed the result. Then I ran the same analysis on directly surveyed health data and on the estimated data, for the same areas: first in New York (the NYC Community Health Survey, 42 areas), then in Amsterdam (the city health service's own survey, 22 districts).</p>
+<p>Because London is the only city where health is counted directly, I tested <strong>its result</strong> hardest. Each check changed one thing: how social housing is defined (council versus housing association); whether areas are weighted by population, and whether unusual areas are dropped; adding education, type of job and an official income-deprivation measure; using a broader health measure; using whole boroughs instead of small areas; and using the 2011 Census, from before COVID-19.</p>
+<p>For <strong>RQ2</strong>, I compared each of 982 London areas in 2011 and 2021, asking whether areas where the social-housing share changed also saw their health change, while accounting for changes in the other factors. I split the change in share into two parts: social homes gained or lost, and the total number of households growing or shrinking. If both parts have the same link with health, the link behaves like a difference between the people in social homes and the people in other homes, rather than something tied to the number of social homes or to the buildings themselves. Neighbourhood data can't say whether that difference comes from <em>who is housed</em> or from the housing's effect on its own tenants.</p>
+<p>For <strong>RQ3</strong>, I used standard measures of geographic clustering to find places where high-share neighbourhoods sit next to each other [20, 24]. In London I then tested three things [25]: whether neighbours' social housing matters once an area's own share is known, whether the link is different inside clusters, and whether high-share areas inside and outside clusters differ in health.</p>
+<p>Because I ran many analyses, I focus on how big each link is, how certain it is and whether different checks agree, rather than counting how many results pass a statistical test. The technical details of every method are in Appendix C.</p>
+<h3 id="4.6-Ethical-and-human-centred-choices">4.6 Ethical and human-centred choices<a class="anchor-link" href="#4.6-Ethical-and-human-centred-choices">¶</a></h3><p>I set out these choices in the study plan, and they shaped the analysis itself, not just how I wrote it up.</p>
+<p>My first concern was stigma. Social-housing communities are often portrayed negatively, and I expected the basic results to look unflattering. So I always show results before and after adjustment side by side, and I explain patterns through how housing is allocated and funded rather than through residents' behaviour. I also <strong>don't rank or name "worst" neighbourhoods</strong>: the maps show where social housing is clustered, never which areas have the worst health. In the same spirit, every finding is phrased as "neighbourhoods with more social housing…", never "social-housing residents…".</p>
+<p>I tried to be honest about estimated data. Tables and figures say which health figures are estimates, and when the first results suggested those estimates might be driving my conclusions, I investigated properly rather than adding a footnote (Section 5.3).</p>
+<p>On privacy, I used only public data containing neighbourhood totals, and no data on individuals were used or created. I also checked every source's licence. Two datasets don't have an open licence: the City of Amsterdam's district health figures, and a New York housing dataset that I ended up not using. Neither is shared in the repository. Instead, a script downloads them from the original publisher, and a file built from the Amsterdam figures is left out too.</p>
+<p>Weighting by population means the results represent residents rather than areas of very different sizes. And because three wealthy Western cities don't represent social housing worldwide, I say so wherever I generalise.</p>
+<p>Finally, I want to be open about how I used AI. I used an AI assistant (Claude, by Anthropic) throughout the project: to find and read the method documents and data sources and work out what goes into each health-estimate model; to write and run the data-preparation and analysis scripts in <code>scripts/</code>; and to help draft and revise the text of this report and the README files, including rewriting them in plain language and reviewing them for errors. I made the decisions about the questions, the hypotheses, the design and what to claim, and I treated the AI's output as something to check rather than trust. Every claim about how the data are made is cited to its original source, every number comes from a script that anyone can rerun from the original data (Appendix A), and Appendix B re-checks the main results inside this notebook.</p>
+<h3 id="4.7-How-the-study-built-on-the-plan">4.7 How the study built on the plan<a class="anchor-link" href="#4.7-How-the-study-built-on-the-plan">¶</a></h3><p>This report builds directly on my Final Project study plan (<code>proposal.ipynb</code>). The research questions and hypotheses didn't change, but some of the methods did, as the table below shows.</p>
 <table>
 <thead>
 <tr>
@@ -8474,7 +8358,7 @@ HCDE 410: Human-Centered Data Science (final project)<br/>
 </tr>
 </tbody>
 </table>
-<h3 id="4.8-Feedback-and-how-I-used-it">4.8 Feedback and how I used it<a class="anchor-link" href="#4.8-Feedback-and-how-I-used-it">¶</a></h3><p>I received feedback at two points: a feedback session on my work in progress, and questions after my final presentation. The table shows each piece of feedback and what I did with it.</p>
+<h3 id="4.8-Feedback-and-how-I-used-it">4.8 Feedback and how I used it<a class="anchor-link" href="#4.8-Feedback-and-how-I-used-it">¶</a></h3><p>I got feedback at two points: a feedback session on my work in progress, and questions after my final presentation. Here is what people suggested and what I did about it.</p>
 <table>
 <thead>
 <tr>
@@ -8486,27 +8370,27 @@ HCDE 410: Human-Centered Data Science (final project)<br/>
 </thead>
 <tbody>
 <tr>
-<td><strong>Add an overview of the confounding variables.</strong> A confounding variable is a factor, such as income or age, that affects both how much social housing an area has and its health. It can make the two look linked when they are not.</td>
+<td><strong>Add an overview of the confounding variables.</strong> (A confounding variable is a factor, such as income or age, that affects both how much social housing an area has and its health, so it can make the two look linked when they aren't.)</td>
 <td>Feedback session</td>
-<td><strong>Done.</strong> The report now lists every confounding variable in one table, grouped by the step at which it is added (Models 0–3), with the reason each one is included. The README has a short version, and every column is defined in <code>data/data_dictionary.csv</code>.</td>
-<td>Section 4.3 ("Other factors, added step by step"); README, "What was measured"; Appendix D (glossary)</td>
+<td><strong>Done.</strong> Section 4.3 now lists every confounding variable in one table, grouped by the step where it enters (Models 0–3), with the reason for including each one. The README has a shorter version, and <code>data/data_dictionary.csv</code> defines every column.</td>
+<td>Section 4.3; README, "What was measured"; Appendix D (glossary)</td>
 </tr>
 <tr>
 <td><strong>Explain how to run the study.</strong></td>
 <td>Feedback session</td>
-<td><strong>Done.</strong> The README gives step-by-step instructions: setting up, rerunning only the report (under 1 minute), and rerunning everything from the original data in a fixed order of 12 steps, with how long each step takes. It also explains how to check that the results match. Appendix A of this report repeats the order of the scripts, and Appendix B rechecks the main results inside this notebook.</td>
+<td><strong>Done.</strong> The README walks through setting up, rerunning just the report (under a minute), and rerunning everything from the original data in 12 steps, with rough timings and a way to check that the results match. Appendix A repeats the order of the scripts, and Appendix B rechecks the main results inside this notebook.</td>
 <td>README, "How to rerun the study"; Appendices A and B</td>
 </tr>
 <tr>
 <td><strong>Maybe the higher concentration of social housing in London is what leads to worse health.</strong></td>
 <td>Presentation</td>
-<td><strong>Tested, using the RQ3 analysis.</strong> If concentration were the cause, areas surrounded by other high-share areas, or inside clusters, should have worse health than their own share would predict. They did not. Neighbours' share added nothing (0.04, range [−0.01, 0.10]). Among high-share areas, health inside and outside clusters did not clearly differ. If anything, the link was weaker inside clusters. So there is no evidence that concentration <em>across neighbouring areas</em> drives London's result. One part of the idea cannot be tested here: concentration <em>within</em> an area (one large estate vs homes scattered through it), because London's areas are bigger than most estates.</td>
+<td><strong>Tested with the RQ3 analysis.</strong> If concentration were the cause, areas surrounded by other high-share areas, or sitting inside clusters, should have worse health than their own share predicts. They didn't. Neighbours' share added nothing (0.04, range [−0.01, 0.10]); among high-share areas, health inside and outside clusters didn't clearly differ; and if anything, the link was weaker inside clusters. So there is no evidence that concentration <em>across neighbouring areas</em> drives London's result. What I can't test is concentration <em>within</em> an area (one large estate versus homes scattered through it), because London's areas are bigger than most estates.</td>
 <td>Sections 5.6 and 6.4; future research in Section 6.5</td>
 </tr>
 <tr>
 <td><strong>Analyse an additional city, since some results are inconclusive.</strong></td>
 <td>Presentation</td>
-<td><strong>Not done, because of time.</strong> Finding, cleaning and matching the data for one city took a large part of the project. A new city would need the same work, plus its own survey check. I added it to future research. Section 5.3 shows that a new city would only help if it has <strong>directly measured neighbourhood health data</strong>. Amsterdam is inconclusive because its health numbers are model estimates, and another city with estimated data would run into the same problem.</td>
+<td><strong>Not done, for lack of time.</strong> Finding, cleaning and matching the data for a single city took up much of the project, and a new city would need the same work plus its own survey check. I've added it to future research, with one caveat from Section 5.3: a new city would only help if it publishes <strong>directly measured</strong> neighbourhood health data. Amsterdam is inconclusive because its figures are model estimates, and another city with estimated data would run into the same problem.</td>
 <td>Section 6.5</td>
 </tr>
 </tbody>
@@ -8515,28 +8399,20 @@ HCDE 410: Human-Centered Data Science (final project)<br/>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b496d2aa">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=38febe69">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><a id="findings"></a></p>
-<h2 id="5.-Findings">5. Findings<a class="anchor-link" href="#5.-Findings">¶</a></h2><p><strong>How to read the numbers.</strong> Each city measures social housing and health differently, so I put every measure on a common scale before comparing cities. On this scale, <strong>0 means no link</strong>, and positive numbers mean more social housing goes with worse health. The scale is measured in <em>standard deviations</em>, the typical amount by which neighbourhoods differ from the city average. <strong>A value of 0.5 means</strong> that a neighbourhood one standard deviation above average in social housing has health half a standard deviation worse than a neighbourhood that is average in social housing but otherwise alike. One standard deviation of social housing is about 15 percentage points in London, 26 in Amsterdam and 13 in New York. Roughly, values around 0.1 are small, around 0.3 are moderate, and 0.5 or more are large. Numbers in square brackets, such as [0.48, 0.61], are a <strong>95% range of plausible values</strong> (a confidence interval). If the range does not include 0, the link is unlikely to be due to chance alone.</p>
-<h3 id="5.1-RQ1:-is-social-housing-linked-to-health?">5.1 RQ1: is social housing linked to health?<a class="anchor-link" href="#5.1-RQ1:-is-social-housing-linked-to-health?">¶</a></h3><p><strong>Before adjustment (Model 0).</strong> In every city and for every health measure, more social housing goes with worse health. The strength ranges from 0.25 to 0.93, and none of the ranges include zero. The "raw" hypothesis is supported.</p>
-<p><strong>After adjustment, the cities go different ways</strong> (Figure 1, Table 2):</p>
-<ul>
-<li><strong>London:</strong> the link shrinks by only 22%, to <strong>0.55</strong>. In everyday terms, for every 10 extra percentage points of social housing, about <strong>0.4 more people in every 100</strong> report bad or very bad health.<ul>
-<li>Surprisingly, the link first <em>grows</em> when population factors are added (from 0.70 to 0.84). This is mainly because of age. London's social-housing areas have fewer older residents, and older people report worse health, so without accounting for age the link looks smaller than it is.</li>
-</ul>
-</li>
-<li><strong>Amsterdam:</strong> the link shrinks by 62%, to <strong>0.35</strong>, for general health, and by 74–95% for the other measures.</li>
-<li><strong>New York City:</strong> the link shrinks by 93% or more, to <strong>about zero</strong> (0.03).</li>
-<li><strong>Comparing only within the same borough (Model 3)</strong> changes little in London and New York. The link exists <em>within</em> boroughs, not just between them.</li>
-</ul>
+<h2 id="5.-Findings">5. Findings<a class="anchor-link" href="#5.-Findings">¶</a></h2><p><strong>How to read the numbers.</strong> Because each city measures social housing and health differently, I put every measure on a common scale before comparing them. On this scale <strong>0 means no link</strong>, and positive numbers mean more social housing goes with worse health. The units are <em>standard deviations</em>: the typical amount by which neighbourhoods differ from their city's average. A value of 0.5, for example, means that a neighbourhood one standard deviation above average in social housing has health half a standard deviation worse than an otherwise similar neighbourhood with an average amount of social housing. One standard deviation of social housing is about 15 percentage points in London, 26 in Amsterdam and 13 in New York. As a rough guide, values around 0.1 are small, around 0.3 moderate, and 0.5 or more large. The numbers in square brackets, such as [0.48, 0.61], are a <strong>95% range of plausible values</strong> (a confidence interval). If the range doesn't include 0, the link is unlikely to be due to chance alone.</p>
+<h3 id="5.1-RQ1:-is-social-housing-linked-to-health?">5.1 RQ1: is social housing linked to health?<a class="anchor-link" href="#5.1-RQ1:-is-social-housing-linked-to-health?">¶</a></h3><p>Before any adjustment (Model 0), the answer is yes everywhere. In every city and for every health measure, more social housing goes with worse health, with strengths ranging from 0.25 to 0.93 and no range including zero. The "raw" hypothesis is supported.</p>
+<p>Once I adjust for who lives there, the cities part ways (Figure 1, Table 2). In London, the link shrinks by only 22%, to <strong>0.55</strong>. In everyday terms, every 10 extra percentage points of social housing goes with about <strong>0.4 more people in every 100</strong> reporting bad or very bad health. Surprisingly, the London link first <em>grows</em> when population factors are added (from 0.70 to 0.84). That is mainly down to age. London's social-housing areas have fewer older residents, and older people report worse health, so until age is accounted for, the link looks smaller than it really is.</p>
+<p>In Amsterdam, the link for general health shrinks by 62%, to <strong>0.35</strong>, and the links for the other measures shrink by 74–95%. In New York, the link shrinks by 93% or more, to <strong>about zero</strong> (0.03). Comparing neighbourhoods only within the same borough (Model 3) makes little difference in London or New York, so the link exists <em>within</em> boroughs, not just between them.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=dee12a51">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=a1e7a2c7">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -8672,21 +8548,17 @@ HCDE 410: Human-Centered Data Science (final project)<br/>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c2b7d0bb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f977c276">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>Figure 1.</strong> How the strength of the link changes as factors are added (M0 = Model 0, through M3 = Model 3), by health measure and city. Hollow markers show the result when neighbouring areas are accounted for (Section 5.2). London's health measure is counted directly; Amsterdam's and New York's are estimated by a model.</p>
-<h3 id="5.2-Do-neighbouring-areas-affect-the-results?">5.2 Do neighbouring areas affect the results?<a class="anchor-link" href="#5.2-Do-neighbouring-areas-affect-the-results?">¶</a></h3><ul>
-<li><strong>Neighbouring areas are similar.</strong> In every city, the parts of health the model could not explain were similar in nearby neighbourhoods. When I used methods that account for this, the similarity disappeared.</li>
-<li><strong>Most results change little</strong> (Table 3). The exceptions are in Amsterdam: the links for inactivity and obesity rise (0.05 → 0.14 and 0.20 → 0.29), and the link for mental health falls slightly (0.21 → 0.18). The order of the cities stays the same: London strongest, then Amsterdam, then New York.</li>
-<li><strong>New York:</strong> the adjusted link becomes small but clearly above zero (about 0.04–0.06).</li>
-</ul>
+<h3 id="5.2-Do-neighbouring-areas-affect-the-results?">5.2 Do neighbouring areas affect the results?<a class="anchor-link" href="#5.2-Do-neighbouring-areas-affect-the-results?">¶</a></h3><p>In every city, the parts of health that the model couldn't explain were similar in nearby neighbourhoods, which is common in geographic data. Methods that allow for this made the similarity disappear, but changed most results very little (Table 3). The exceptions were in Amsterdam, where the links for inactivity and obesity rose (0.05 → 0.14 and 0.20 → 0.29) and the link for mental health fell slightly (0.21 → 0.18). New York's adjusted link became small but clearly above zero (about 0.04–0.06). The order of the cities didn't change: London strongest, then Amsterdam, then New York.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=4cd67871">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=4e1fc020">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -8784,60 +8656,25 @@ HCDE 410: Human-Centered Data Science (final project)<br/>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d0fd7087">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1ff010d5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="5.3-Is-the-health-data-itself-shaping-the-results?">5.3 Is the health data itself shaping the results?<a class="anchor-link" href="#5.3-Is-the-health-data-itself-shaping-the-results?">¶</a></h3><p><strong>Why I checked.</strong> My study plan already warned that New York's and Amsterdam's health numbers are estimates made by a model, not direct measurements. The first results made this concern concrete:</p>
-<ul>
-<li>Accounting for population and income shrank the link by 93% or more in New York and by 62–95% in Amsterdam. In London, the only city where health is counted directly, it shrank by only 22%.</li>
-<li>The factors I adjusted for explained an unusually large part of the estimated health numbers <em>on their own</em>, without social housing: up to 88% of the differences between neighbourhoods in New York and 86–92% in Amsterdam, compared with 66% in London.</li>
-</ul>
-<p>Two explanations fit these patterns:</p>
-<ul>
-<li>the cities really are different; or</li>
-<li>the estimated health numbers are partly <em>built from</em> the same factors I was adjusting for, so adjusting for them removes the differences almost automatically.</li>
-</ul>
-<p>I ran three checks, one after another, to tell these apart.</p>
-<p><strong>Step 1: what goes into the Amsterdam estimates?</strong></p>
-<ul>
-<li><strong>The data documentation</strong> said that since 2022, the Dutch public-health institute (RIVM) has produced the neighbourhood figures with a machine-learning method. It pointed to a 2022 research paper for details [23].</li>
-<li><strong>The research paper</strong> lists all 14 pieces of information the method uses:<ul>
-<li>about each person: age, sex, ethnicity, marital status, education;</li>
-<li>about each household: type, size, source of income (including disability benefits), <strong>whether the home is owned or rented</strong> (and whether rent is subsidised), income, savings and assets;</li>
-<li>about the location: the exact position of the home and how built-up the area is.</li>
-</ul>
-</li>
-<li><strong>A test.</strong> Because home ownership is one of the inputs, I added the share of owner-occupied homes to my main model for Amsterdam, and compared this with London (<code>scripts/rivm_check.py</code>).</li>
-</ul>
-<p><strong>Step 2: is New York's "no link" result caused by the estimates?</strong> CDC's documentation shows that its neighbourhood estimates are built from age, sex, race and ethnicity, education and poverty [13, 14], which raised the same concern. I needed directly surveyed data to compare against:</p>
-<ul>
-<li><strong>Data.</strong> The NYC Community Health Survey [16] publishes results for 42 neighbourhoods. I found these, with their boundaries, in the city health department's public data repository.</li>
-<li><strong>Matching areas.</strong> I assigned each census tract to one of the 42 survey neighbourhoods based on its location.</li>
-<li><strong>Comparison.</strong> I ran the same analysis with the survey data and with the estimated data, on exactly the same 42 areas. I used a resampling method to measure how certain the difference between them is (<code>scripts/chs_crosscheck.py</code>).</li>
-</ul>
-<p><strong>Step 3: is there direct survey data for Amsterdam?</strong> I gave myself a time limit. If I found nothing, I would report Amsterdam's adjusted result as describing only population make-up.</p>
-<ul>
-<li><strong>National survey results</strong> stop at the level of whole cities.</li>
-<li><strong>City data.</strong> The City of Amsterdam's statistics database (BBGA) publishes its health service's (GGD's) own 2022 survey results for 25 city districts, 22 of which could be used. Its documentation says that only the smaller-area figures are model estimates.</li>
-<li><strong>Checking that claim.</strong> I compared each district's figure with the average of the model estimates for the neighbourhoods inside it. They differed by 2.7–4.1 percentage points on average, which indicates that the district figures are separate survey results, not the same model estimates.</li>
-<li><strong>Matching areas.</strong> I assigned neighbourhoods to districts by location. The result matches the city's official district populations to within 2%.</li>
-<li><strong>Comparison.</strong> I ran the same comparison as in New York on the 22 districts (<code>scripts/ggd_amsterdam_crosscheck.py</code>).</li>
-</ul>
-<p><strong>Use of AI.</strong> As with the rest of the project (Section 4.6), an AI assistant helped find the documents and data for these checks and wrote and ran the scripts. Every claim about how the health data are made is cited to its original source [13, 14, 16, 23] so it can be checked, and every result can be reproduced from the scripts named above.</p>
-<p><strong>What this means.</strong> An estimated health number for an Amsterdam or New York neighbourhood contains <strong>no information about the housing beyond who lives there and where</strong>. Adjusting for population and income therefore removes most of its variation by design. The factors I adjusted for explain, on their own, about 92% of the differences in Amsterdam's estimated poor health and 88% in New York's. For London's directly counted measure, the figure is 66%.</p>
-<p>Adding the share of owner-occupied homes, the closest thing I could measure to the home-ownership input, removed 17–46% of Amsterdam's remaining link, compared with 10% in London. That fits with home ownership being one of the model's inputs. It cannot remove the link entirely, because other inputs (such as rent subsidies, savings and benefits) are not published for neighbourhoods.</p>
-<p><strong>Results of the survey comparisons</strong> (Table 4), using the same analysis on the same areas:</p>
-<ul>
-<li><strong>New York (42 areas):</strong> at the scale of 42 large neighbourhoods (about 205,000 residents each), the survey data also show <strong>no clear link after adjustment</strong> (poor health −0.07, range [−0.34, +0.20]). So New York's "no link" result does not seem to be an artefact of the estimated data. Because these areas are so much larger than census tracts, this number cannot be compared directly with London's.</li>
-<li><strong>Amsterdam (22 districts):</strong> the <strong>basic link holds</strong> in the survey data (+0.56 to +0.69; the obesity row here uses <em>overweight including obesity</em>, since that is what the district survey publishes). However, the adjusted results (−0.38 to +0.06) are too uncertain to interpret, with ranges about ±0.7 wide. <strong>Amsterdam's adjusted result is therefore inconclusive.</strong></li>
-<li><strong>In Amsterdam, the estimated data made the basic gap clearly larger</strong> than the survey data did for poor health (0.85 vs 0.61; difference −0.24, range [−0.52, −0.04]) and overweight (difference −0.14, range [−0.33, −0.01]). <strong>New York pointed the same way</strong> (poor health 0.36 vs 0.19), but its differences were within the range of chance. A likely reason is that the models estimate health from the same characteristics that determine who gets social housing.</li>
-</ul>
+<h3 id="5.3-Is-the-health-data-itself-shaping-the-results?">5.3 Is the health data itself shaping the results?<a class="anchor-link" href="#5.3-Is-the-health-data-itself-shaping-the-results?">¶</a></h3><p>My study plan had already flagged that New York's and Amsterdam's health figures are model estimates rather than direct measurements, and the first results turned that worry into something concrete. Adjusting for population and income shrank the link by 93% or more in New York and by 62–95% in Amsterdam, but by only 22% in London, the one city where health is counted directly. On top of that, the factors I adjusted for explained an unusually large share of the estimated health figures <em>on their own</em>, without social housing: up to 88% of the differences between neighbourhoods in New York and 86–92% in Amsterdam, compared with 66% in London.</p>
+<p>Two explanations fit these patterns. Either the cities really are different, or the estimated health figures are partly <em>built from</em> the same factors I was adjusting for, in which case adjusting for them removes the differences almost automatically. I ran three checks, one after another, to tell the two apart.</p>
+<p><strong>Step 1: what goes into the Amsterdam estimates?</strong> The data documentation said that since 2022, the Dutch public-health institute (RIVM) has produced its neighbourhood figures with a machine-learning method, and pointed to a 2022 research paper for the details [23]. That paper lists all 14 pieces of information the method uses. For each person, these are age, sex, ethnicity, marital status and education. For each household, they are type, size, source of income (including disability benefits), <strong>whether the home is owned or rented</strong> (and whether the rent is subsidised), income, savings and assets. For the location, they are the exact position of the home and how built-up the area is. Since home ownership is one of the inputs, I added the share of owner-occupied homes to my main Amsterdam model and compared the result with London (<code>scripts/rivm_check.py</code>).</p>
+<p><strong>Step 2: is New York's "no link" result caused by the estimates?</strong> CDC's documentation shows that its neighbourhood estimates are built from age, sex, race and ethnicity, education and poverty [13, 14], which raised the same concern. To check, I needed directly surveyed data. The NYC Community Health Survey [16] publishes results for 42 neighbourhoods, and I found these, along with their boundaries, in the city health department's public data repository. I assigned each census tract to one of the 42 survey neighbourhoods by location, ran the same analysis on the survey data and on the estimates for exactly the same areas, and used a resampling method to measure how certain the difference between them was (<code>scripts/chs_crosscheck.py</code>).</p>
+<p><strong>Step 3: is there direct survey data for Amsterdam?</strong> I gave myself a time limit here: if I found nothing, I would report Amsterdam's adjusted result as describing only population make-up. National survey results stop at the level of whole cities, but the City of Amsterdam's statistics database (BBGA) publishes its health service's (GGD's) own 2022 survey results for 25 city districts, 22 of which I could use. Its documentation says that only the smaller-area figures are model estimates. To check that claim, I compared each district's figure with the average of the model estimates for the neighbourhoods inside it. They differed by 2.7–4.1 percentage points on average, which indicates that the district figures really are separate survey results. I assigned neighbourhoods to districts by location, which matched the city's official district populations to within 2%, and ran the same comparison as in New York (<code>scripts/ggd_amsterdam_crosscheck.py</code>).</p>
+<p>As with the rest of the project (Section 4.6), an AI assistant helped find the documents and data for these checks and wrote and ran the scripts. Every claim about how the health data are made is cited to its original source [13, 14, 16, 23], and every result can be reproduced from the scripts named above.</p>
+<p><strong>What I found.</strong> An estimated health figure for an Amsterdam or New York neighbourhood contains <strong>no information about the housing beyond who lives there and where</strong>, so adjusting for population and income removes most of its variation by design. On their own, the factors I adjusted for explain about 92% of the differences in Amsterdam's estimated poor health and 88% in New York's, against 66% for London's directly counted measure. Adding the share of owner-occupied homes, the closest thing I could measure to the model's home-ownership input, removed 17–46% of Amsterdam's remaining link, compared with 10% in London. That fits with home ownership being one of the model's inputs. It can't remove the link entirely, because the other inputs (such as rent subsidies, savings and benefits) aren't published for neighbourhoods.</p>
+<p>The survey comparisons (Table 4) tell a consistent story. In New York, at the scale of 42 large neighbourhoods averaging about 205,000 residents each, the survey data also show <strong>no clear link after adjustment</strong> (poor health −0.07, range [−0.34, +0.20]). So New York's "no link" result doesn't seem to be an artefact of the estimates. These areas are so much larger than census tracts, though, that the number can't be compared directly with London's.</p>
+<p>In Amsterdam's 22 districts, the <strong>basic link holds</strong> in the survey data (+0.56 to +0.69; the obesity row uses <em>overweight including obesity</em>, since that is what the district survey publishes). But the adjusted results (−0.38 to +0.06) come with ranges about ±0.7 wide, which is far too uncertain to interpret. <strong>Amsterdam's adjusted result is therefore inconclusive.</strong></p>
+<p>The comparisons also showed the estimates exaggerating the basic gap. In Amsterdam, the estimated data made the gap between social-housing areas and other areas clearly larger than the survey did, both for poor health (0.85 versus 0.61; difference −0.24, range [−0.52, −0.04]) and for overweight (difference −0.14, range [−0.33, −0.01]). New York pointed the same way (poor health 0.36 versus 0.19), but its differences were within the range of chance. A likely reason is that the models estimate health from the same characteristics that determine who gets social housing.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=6616e563">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=69ef96e8">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -9033,28 +8870,19 @@ HCDE 410: Human-Centered Data Science (final project)<br/>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c2979cb7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1d318af1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="5.4-How-solid-is-the-London-result?">5.4 How solid is the London result?<a class="anchor-link" href="#5.4-How-solid-is-the-London-result?">¶</a></h3><p>London gives the strongest evidence: health is counted directly, and the link remains after adjustment. <strong>It held up under every check</strong> (Figure 2), and no range included zero.</p>
-<ul>
-<li><strong>Little change:</strong> weighting, removing unusual areas, more detailed age groups and comparing within boroughs all left the result at 0.53–0.57.</li>
-<li><strong>Whole boroughs</strong> gave 0.78 [0.28, 1.28]: still a clear link, but uncertain because there are only 33 boroughs.</li>
-<li><strong>Not caused by COVID-19:</strong> the 2011 Census, from long before the pandemic, gives 0.43. The result also holds for a broader measure ("fair, bad or very bad health"), at 0.39. That measure is closer to how the other cities define poor health.</li>
-<li><strong>Council vs housing-association homes</strong> look similar: +0.36 vs +0.31 extra people per 100 in poor health for every 10 extra percentage points.</li>
-<li><strong>Some of the link is explained by education and jobs:</strong><ul>
-<li>Adding education and type of job reduces it by 16% (to 0.46). These are not health measures, though work status (for example, long-term unemployment) can partly reflect long-term illness.</li>
-<li>Adding an official income-deprivation measure reduces it by 60% (to 0.22). However, this goes too far. That measure counts people receiving benefits, including a disability benefit, so it partly measures poor health itself. It also moves very closely with social housing (a correlation of 0.86). It is best read as a cautious lower limit.</li>
-</ul>
-</li>
-</ul>
-<p><strong>Best estimate:</strong> about 0.45–0.55 on the common scale. That is roughly 0.35–0.45 more people per 100 in bad or very bad health for every 10 extra percentage points of social renting. For comparison, in a typical London area about 4 in 100 people report bad or very bad health.</p>
+<h3 id="5.4-How-solid-is-the-London-result?">5.4 How solid is the London result?<a class="anchor-link" href="#5.4-How-solid-is-the-London-result?">¶</a></h3><p>London provides the strongest evidence, because health there is counted directly and the link survives adjustment. So I tried hard to break it. <strong>It held up under every check</strong> (Figure 2), and no range included zero.</p>
+<p>Weighting, removing unusual areas, using more detailed age groups and comparing only within boroughs all left the result between 0.53 and 0.57. Using whole boroughs gave 0.78 [0.28, 1.28]: still a clear link, but an uncertain one, since there are only 33 boroughs. The link isn't a product of COVID-19 either. The 2011 Census, taken long before the pandemic, gives 0.43. It also holds for a broader measure, "fair, bad or very bad health" (0.39), which is closer to how the other cities define poor health. Council and housing-association homes look much alike, at +0.36 and +0.31 extra people per 100 in poor health for every 10 extra percentage points.</p>
+<p>Education and jobs explain some of the link. Adding education and type of job reduces it by 16%, to 0.46. These aren't health measures, although work status (long-term unemployment, for example) can partly reflect long-term illness. Adding an official income-deprivation measure reduces the link by 60%, to 0.22, but I think this goes too far. That measure counts people receiving benefits, including a disability benefit, so it partly measures poor health itself, and it moves very closely with social housing (a correlation of 0.86). It is best read as a cautious lower limit.</p>
+<p>My best estimate is about 0.45–0.55 on the common scale. That works out to roughly 0.35–0.45 more people per 100 in bad or very bad health for every 10 extra percentage points of social renting, in a city where about 4 in 100 people in a typical area report bad or very bad health.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=1e9807a9">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=dac045cd">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -9067,24 +8895,20 @@ HCDE 410: Human-Centered Data Science (final project)<br/>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cafa93ec">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=01f21ed6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>Figure 2.</strong> Strength of London's link under each check (common scale). The full table is in <code>results/rq1/london_robustness/london_robustness.csv</code>.</p>
-<h3 id="5.5-RQ2:-change-over-time-(London,-2011%E2%86%922021)">5.5 RQ2: change over time (London, 2011→2021)<a class="anchor-link" href="#5.5-RQ2:-change-over-time-(London,-2011%E2%86%922021)">¶</a></h3><p><strong>What changed.</strong> London's share of social renting fell slightly, from 24.1% to 23.1%, while the number of social-renting households stayed at about 790,000. Changes in individual areas were modest: 81 areas lost more than 5 percentage points and 7 gained that much.</p>
-<p><strong>Results</strong> (Figure 3, Table 5):</p>
-<ul>
-<li><strong>Size.</strong> Where the social-renting share fell, the share of people in poor health fell slightly more. After accounting for changes in population and income, each 1-point change in social renting went with a <strong>0.039-point</strong> change in poor health (range [0.021, 0.056]). This is small in everyday terms, typically around 0.1 percentage points, but clearly not zero.</li>
-<li><strong>The same as the single-year comparison.</strong> That is 0.39 points per 10 points of social renting, compared with 0.42 in 2021 and 0.36 in 2011. So <strong>the London link is not explained by fixed features of places</strong>, such as their buildings or reputation.</li>
-<li><strong>Both ways a share can change give the same result.</strong> Losing social homes (0.039) and gaining other households (0.038) are linked to health equally. So the link follows the <em>share</em> of social renters in an area, not the number of social homes. It behaves like a difference in health between the people in social homes and everyone else. Neighbourhood data cannot tell whether that difference comes from who is given social housing or from the housing's effect on its tenants (Section 6.4).</li>
-<li><strong>The result holds</strong> when accounting for borough-wide trends, 2011 starting levels, weighting, and neighbouring areas (0.039 to 0.055).</li>
-</ul>
+<h3 id="5.5-RQ2:-change-over-time-(London,-2011%E2%86%922021)">5.5 RQ2: change over time (London, 2011→2021)<a class="anchor-link" href="#5.5-RQ2:-change-over-time-(London,-2011%E2%86%922021)">¶</a></h3><p>Between 2011 and 2021, London's share of social renting fell slightly, from 24.1% to 23.1%, while the number of social-renting households stayed at about 790,000. Changes in individual areas were modest: 81 areas lost more than 5 percentage points, and 7 gained that much.</p>
+<p>Where the social-renting share fell, the share of people in poor health fell slightly more (Figure 3, Table 5). After accounting for changes in population and income, each 1-point change in social renting went with a <strong>0.039-point</strong> change in poor health (range [0.021, 0.056]). That is small in everyday terms, typically around 0.1 percentage points for an area, but clearly not zero.</p>
+<p>What stands out is how closely this matches the single-year comparison. It works out to 0.39 points per 10 points of social renting, against 0.42 in 2021 and 0.36 in 2011. Comparing an area with itself removes anything fixed about it, so this means <strong>the London link isn't explained by fixed features of places</strong>, such as their buildings or reputation.</p>
+<p>The two ways a share can change also gave the same result: losing social homes (0.039) and gaining other households (0.038) are linked to health equally. So the link follows the <em>share</em> of social renters in an area, not the number of social homes. It behaves like a difference in health between the people in social homes and everyone else. What neighbourhood data can't tell us is whether that difference comes from who is given social housing or from the housing's effect on its tenants (Section 6.4). The result holds when I account for borough-wide trends, 2011 starting levels, weighting and neighbouring areas (0.039 to 0.055).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=62d6cf01">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=670c68be">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -9199,31 +9023,21 @@ HCDE 410: Human-Centered Data Science (final project)<br/>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e476a204">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d195163c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>Figure 3.</strong> Change in the share of social renting vs change in % bad or very bad health, for 982 London areas. Left: before adjustment. Right: after removing the effect of changes in population and income. The slope of the line on the right is the main result in Table 5.</p>
-<h3 id="5.6-RQ3:-clustered-vs-spread-out-social-housing">5.6 RQ3: clustered vs spread-out social housing<a class="anchor-link" href="#5.6-RQ3:-clustered-vs-spread-out-social-housing">¶</a></h3><p><strong>How clustered is social housing in each city?</strong> (Figure 4, Table 6)</p>
-<ul>
-<li><strong>Amsterdam's social housing is the least clustered:</strong> 22% of it sits in clusters of high-share neighbourhoods.</li>
-<li><strong>New York's public housing is the most clustered:</strong> 44% of it sits in clusters, and it is very unevenly spread across the city (unevenness score 0.92 out of 1).</li>
-<li><strong>London</strong> is in between.</li>
-</ul>
-<p>This matches the three cities' approaches described in Section 1.3. New York's <em>clustering score</em> in Table 6 is the lowest only because most tracts have no public housing at all; where public housing exists, it is tightly clustered (44% in clusters). Amsterdam's higher unevenness score than London's is likely partly because its neighbourhoods are smaller, since this score rises automatically for smaller areas.</p>
-<p><strong>Does clustering change the link with health? (London)</strong> I found no evidence that clustered social housing goes with <em>worse</em> health:</p>
-<ul>
-<li>Once an area's own share of social housing is known, its neighbours' share adds nothing (0.04, range [−0.01, 0.10]).</li>
-<li>Among areas with a lot of social housing, health inside and outside clusters did not clearly differ after adjustment (−0.03, range [−0.29, +0.23]).</li>
-<li>If anything, the link with an area's own share was <em>weaker</em> where its neighbours also had a lot of social housing (−0.12, range [−0.17, −0.07]), and weaker inside clusters (−0.31, range [−0.46, −0.15]). This may reflect the link levelling off at very high shares: when I allowed for that in the first model, the −0.12 shrank to −0.08 (range [−0.17, +0.01]). I did not run the same check on the cluster model, so read these as "no sign that clustering is harmful", not as "clustering protects health".</li>
-</ul>
+<h3 id="5.6-RQ3:-clustered-vs-spread-out-social-housing">5.6 RQ3: clustered vs spread-out social housing<a class="anchor-link" href="#5.6-RQ3:-clustered-vs-spread-out-social-housing">¶</a></h3><p>The three cities cluster their social housing very differently (Figure 4, Table 6). Amsterdam's is the least clustered, with 22% of it sitting in clusters of high-share neighbourhoods. New York's public housing is the most clustered: 44% of it is in clusters, and it is very unevenly spread across the city (an unevenness score of 0.92 out of 1). London falls in between, which matches the three approaches described in Section 1.3. Table 6 may look contradictory at first, because New York has the lowest <em>clustering score</em>. That is only because most of its tracts have no public housing at all; where public housing does exist, it is tightly clustered. Amsterdam's higher unevenness score than London's is likely partly because its neighbourhoods are smaller, since this score rises automatically for smaller areas.</p>
+<p>So does clustering change the link with health? In London, I found no evidence that clustered social housing goes with <em>worse</em> health. Once an area's own share of social housing is known, its neighbours' share adds nothing (0.04, range [−0.01, 0.10]). Among areas with a lot of social housing, health inside and outside clusters didn't clearly differ after adjustment (−0.03, range [−0.29, +0.23]).</p>
+<p>If anything, the link with an area's own share was <em>weaker</em> where its neighbours also had a lot of social housing (−0.12, range [−0.17, −0.07]), and weaker inside clusters (−0.31, range [−0.46, −0.15]). This may simply reflect the link levelling off at very high shares: when I allowed for that in the first model, the −0.12 shrank to −0.08 (range [−0.17, +0.01]). I didn't run the same check on the cluster model, so I read these results as "no sign that clustering is harmful", not as "clustering protects health".</p>
 <p>In Table 7, the rows marked "×" show whether the link with an area's own share changes with its neighbours' share, with being in a cluster, or with its own share (levelling off). A negative number means the link is weaker there.</p>
-<p><strong>Other cities.</strong> New York shows no consistent pattern in its estimated health data. Amsterdam's estimated data cannot test the health side.</p>
+<p>Outside London, New York shows no consistent pattern in its estimated health data, and Amsterdam's estimated data can't test the health side at all.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=e5eb65fe">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=f9bd876e">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -9459,17 +9273,17 @@ HCDE 410: Human-Centered Data Science (final project)<br/>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5f845d34">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=528eba39">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Figure 4.</strong> Where social housing clusters in each city. Orange: clusters of neighbourhoods with a lot of social housing. Blue: neighbourhoods with a lot of social housing surrounded by neighbourhoods with little. The maps show where social housing is, not where health is worse. I deliberately did not rank neighbourhoods by health (Section 4.6).</p>
+<p><strong>Figure 4.</strong> Where social housing clusters in each city. Orange: clusters of neighbourhoods with a lot of social housing. Blue: neighbourhoods with a lot of social housing surrounded by neighbourhoods with little. The maps show where social housing is, not where health is worse; I deliberately didn't rank neighbourhoods by health (Section 4.6).</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=df779727">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a0a74604">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9506,158 +9320,62 @@ HCDE 410: Human-Centered Data Science (final project)<br/>
 </tr>
 </tbody>
 </table>
-<h3 id="6.2-What-the-evidence-points-to">6.2 What the evidence points to<a class="anchor-link" href="#6.2-What-the-evidence-points-to">¶</a></h3><p>London has the best data, and its three results all point the same way:</p>
-<ol>
-<li>The link <strong>remains after adjustment</strong>, but education and job type explain part of it.</li>
-<li>It is <strong>the same size when each area is compared with itself over time</strong>. So fixed features of places, like estate design or reputation, do not explain it.</li>
-<li>It depends on an area's <strong>own</strong> share of social housing, <strong>not its neighbours'</strong>. This argues against the idea that concentrated poverty around social housing harms health, at least at this scale.</li>
-</ol>
-<p><strong>Losing social homes and gaining other households change health equally.</strong> This shows the link follows the share of social renters in an area, but on its own it cannot say <em>why</em> social renters' health differs. Together with the three points above, the pattern is consistent with the explanation that social housing <strong>is given to people with greater needs</strong>, which best fits what is known about how social housing is allocated [7, 8]. In the UK, for example, people with disabilities get priority. So areas with more social housing are home to more people in poor health. An effect of the housing on its own tenants cannot be ruled out with neighbourhood data (Section 6.4).</p>
-<p><strong>Why New York differs from London.</strong> Several things could explain why New York shows almost no link after adjustment:</p>
-<ul>
-<li>public housing is a much smaller share of homes in New York;</li>
-<li>it is grouped into a few large developments, which the population factors may capture well;</li>
-<li>who gets public housing, and how long people stay, may differ.</li>
-</ul>
-<p>These data cannot tell these explanations apart.</p>
-<p><strong>What the evidence does not show.</strong> It does not show that social housing harms <em>or</em> protects health. Studies like Fenelon and colleagues' [4], which found that residents are healthier than similar people about to move in, fit with these results. They answer a question about individual people that this study cannot.</p>
-<h3 id="6.3-Why-these-findings-matter">6.3 Why these findings matter<a class="anchor-link" href="#6.3-Why-these-findings-matter">¶</a></h3><p><strong>For tenants and public debate.</strong> The basic statistic, that neighbourhoods with more social housing are less healthy, is real. On this evidence, though, it describes <em>who social housing serves</em>, not what it does to them. Presenting it without that context can strengthen the stigma of "unhealthy estates". It can also be used to justify demolition or sell-offs that would not improve anyone's health. This study gives a careful, sourced basis for questioning that reading.</p>
-<p><strong>For planners and public-health departments</strong> (keeping in mind that this is neighbourhood data):</p>
-<ul>
-<li><strong>Social-housing areas need health services.</strong> These neighbourhoods have more residents in poor health, whatever the cause. That is a reason to put care and prevention there, not a reason to treat the housing as the problem.</li>
-<li><strong>Mixing housing types alone is unlikely to change neighbourhood health.</strong> In London, clustering was not linked to worse health, and changes in the share of social housing mainly moved people around rather than changing health. Policies that "dilute" social housing may improve an area's statistics without improving the health of the people who lived there.</li>
-</ul>
-<p><strong>For researchers and data publishers.</strong> Estimated neighbourhood health numbers, like RIVM's in the Netherlands and CDC PLACES in the US, are now the standard data in many countries. This study shows two problems with using them to study housing:</p>
-<ul>
-<li><strong>They cannot answer questions about adjusted links.</strong> After adjustment, the results mostly repeat the model's own inputs, because the factors being adjusted for are largely what the model was built from.</li>
-<li><strong>They can make the basic gap between social-housing areas and other areas look bigger</strong> than direct surveys do. This was clear in Amsterdam for two of four measures; New York pointed the same way, but not clearly.</li>
-</ul>
-<p>Studies that compare housing and health across cities should say what kind of health data each city provides. Where possible, they should check estimated data against direct surveys, even surveys that cover only large areas. Publishers of these estimates could help by listing the inputs each release uses, along with a warning about studies that adjust for those inputs.</p>
+<h3 id="6.2-What-the-evidence-points-to">6.2 What the evidence points to<a class="anchor-link" href="#6.2-What-the-evidence-points-to">¶</a></h3><p>London has the best data, and its three main results point the same way. The link remains after adjustment, although education and type of job explain part of it. It is the same size when each area is compared with itself over time, so fixed features of places, like estate design or reputation, don't explain it. And it depends on an area's <strong>own</strong> share of social housing, <strong>not its neighbours'</strong>, which argues against the idea that concentrated poverty around social housing harms health, at least at this scale.</p>
+<p>The finding that losing social homes and gaining other households change health equally shows that the link follows the share of social renters in an area. On its own, it can't say <em>why</em> social renters' health differs. Taken together with the three results above, though, the pattern is consistent with the explanation that social housing <strong>is given to people with greater needs</strong>, which best fits what we know about how it is allocated [7, 8]. In the UK, for instance, people with disabilities get priority, so areas with more social housing are home to more people in poor health. An effect of the housing on its own tenants can't be ruled out with neighbourhood data (Section 6.4).</p>
+<p>Why does New York look so different from London? Public housing is a much smaller share of homes in New York. It is grouped into a few large developments, which the population factors may capture well. And who gets public housing, and how long they stay, may differ between the cities. These data can't tell those explanations apart.</p>
+<p>It is also worth being clear about what the evidence doesn't show. It doesn't show that social housing harms health, and it doesn't show that it protects it. Studies like Fenelon and colleagues' [4], which found residents healthier than similar people about to move in, sit comfortably alongside these results; they answer a question about individual people that this study can't.</p>
+<h3 id="6.3-Why-these-findings-matter">6.3 Why these findings matter<a class="anchor-link" href="#6.3-Why-these-findings-matter">¶</a></h3><p>For tenants and for public debate, the key point is this: the basic statistic, that neighbourhoods with more social housing are less healthy, is real, but on this evidence it describes <em>who social housing serves</em>, not what it does to them. Presented without that context, it can deepen the stigma of "unhealthy estates" and be used to justify demolitions or sell-offs that wouldn't improve anyone's health. This study offers a careful, sourced basis for questioning that reading.</p>
+<p>For planners and public-health departments (bearing in mind that this is neighbourhood data), there are two implications. First, social-housing areas need health services. These neighbourhoods have more residents in poor health, whatever the cause, and that is a reason to put care and prevention there, not to treat the housing as the problem. Second, mixing housing types on its own is unlikely to change neighbourhood health. In London, clustering wasn't linked to worse health, and changes in the share of social housing mainly moved people around rather than changing anyone's health. Policies that "dilute" social housing may improve an area's statistics without improving the health of the people who lived there.</p>
+<p>For researchers and data publishers, the lesson is about estimated health data. Figures like RIVM's in the Netherlands and CDC PLACES in the US are now the standard neighbourhood health data in many countries, and this study found two problems with using them to study housing. First, they can't answer questions about adjusted links, because after adjustment the results mostly repeat the model's own inputs. Second, they can make the basic gap between social-housing areas and other areas look bigger than direct surveys do. That was clear in Amsterdam for two of four measures; New York pointed the same way, but not clearly. Studies comparing housing and health across cities should say what kind of health data each city provides and, where possible, check estimates against direct surveys, even ones that only cover large areas. Publishers could help by listing the inputs each release uses, along with a warning about studies that adjust for those inputs.</p>
 <p><a id="limitations"></a></p>
-<h3 id="6.4-Limitations">6.4 Limitations<a class="anchor-link" href="#6.4-Limitations">¶</a></h3><p><strong>What the design can and cannot show.</strong></p>
-<ul>
-<li><strong>Neighbourhoods, not people.</strong> All results describe patterns across neighbourhoods [18]. None measures what living in social housing does to a person.</li>
-<li><strong>Cause and effect can run both ways.</strong> Because social housing is given out based on need, poor health can <em>lead to</em> an area having more social housing. Adjusting for other factors and comparing areas over time reduce this problem but cannot remove it. Even my main explanation depends on comparisons the data cannot make, such as how the same households would fare in insecure private renting, overcrowding or homelessness. It is a likely explanation, not a proven one.</li>
-</ul>
-<p><strong>How things were measured.</strong></p>
-<ul>
-<li>Amsterdam's and New York's neighbourhood health numbers are estimates. For them, adjusted results describe only population make-up.</li>
-<li>The survey checks cover only a few areas (42 and 22), so their results are uncertain.</li>
-<li>In London, obesity, exercise and mental-health data are not available for small areas, so London answers RQ1 for general health only.</li>
-<li>London's main income measure is itself an estimate. Stronger measures either reduce the link a little (education, jobs) or go too far (the income-deprivation measure).</li>
-<li><strong>Housing conditions are not measured.</strong> Damp, mould and repair backlogs are probably the most direct way housing affects health. No city measures them consistently, so very different homes are reduced to a single "share".</li>
-</ul>
-<p><strong>Area size, definitions and timing.</strong></p>
-<ul>
-<li>London's areas are larger than many estates, so clustering at the scale of a single estate cannot be seen. Area sizes also differ between cities [19].</li>
-<li>Social renting in London, housing-corporation homes in Amsterdam and public housing in New York are different things. Income and minority measures also differ.</li>
-<li>London's 2021 Census and the 2022 Dutch and US surveys took place during or soon after COVID-19. London's 2011 result (0.43) suggests this does not drive the main finding.</li>
-<li>The change-over-time question covers London only.</li>
-</ul>
-<p><strong>Who and what the data leave out.</strong></p>
-<ul>
-<li><strong>Tenants' own views are missing.</strong> There is no data on how residents experience their homes, or what they value, such as security, affordability or belonging.</li>
-<li><strong>Several groups are under-counted or missing:</strong><ul>
-<li>people without a stable home;</li>
-<li>people living in care homes and other institutions, whom the Amsterdam and New York estimates leave out by design;</li>
-<li>people that phone and online health surveys struggle to reach;</li>
-<li>residents of the smallest neighbourhoods, which the analysis excludes;</li>
-<li>children, outside London;</li>
-<li>and, most importantly, <strong>people who need social housing but are still waiting for it</strong>.</li>
-</ul>
-</li>
-<li><strong>The measures carry particular values.</strong> Health is defined by a short list of problems chosen by government agencies: poor self-rated health, obesity based on body mass index, inactivity and distress. People are sorted into official ethnic and migration categories, including a Dutch "non-Western" label that Statistics Netherlands has since stopped using.</li>
-<li><strong>Three wealthy, Western cities with good data</strong> do not represent most of the world's social housing, or places without open data.</li>
-</ul>
-<p>Because the measures capture problems rather than benefits, the results should be read as evidence about who is housed where and how agencies measure health. They are not a verdict on social housing or the communities that live in it.</p>
-<h3 id="6.5-Future-research">6.5 Future research<a class="anchor-link" href="#6.5-Future-research">¶</a></h3><ul>
-<li><strong>Data on individual people over time.</strong> Linked records, such as the Office for National Statistics (ONS) Longitudinal Study in England or Statistics Netherlands' secure data, are available to approved researchers. They could follow people before and after they move into social housing, and separate "who gets social housing" from any effect of the housing itself.</li>
-<li><strong>Housing conditions.</strong> Adding data on damp, mould, repairs and building age would test the link this study cannot see. Possible sources include the New York City Housing Authority's (NYCHA's) building condition assessments and the English Housing Survey.</li>
-<li><strong>Smaller areas.</strong> Data at the scale of single estates or developments would show whether clustering matters at a scale this study could not see.</li>
-<li><strong>Better direct health data.</strong> Survey results for more and smaller areas would help Amsterdam and New York answer the adjusted question. So would estimates built <em>without</em> housing and related factors as inputs.</li>
-<li><strong>Policy changes as natural experiments.</strong> New York's transfers of public housing to private management, and London's estate redevelopments, happen at known dates. They could support stronger before-and-after studies.</li>
-<li><strong>Tenants as partners.</strong> Interviews and research done <em>with</em> tenants and tenant organisations could define what "health" and "good housing" mean to the people affected, and test whether official measures capture it.</li>
-<li><strong>Another city.</strong> As suggested after my presentation (Section 4.8), adding a city would test whether London's pattern is unusual. To help with the inconclusive results, it should be a city that publishes <strong>directly measured</strong> health data for small areas (for example, from a census or a large local survey), not model estimates.</li>
-<li><strong>Remaining planned analyses:</strong> the bike-lane test, other New York housing measures, and checks with larger areas.</li>
-</ul>
+<h3 id="6.4-Limitations">6.4 Limitations<a class="anchor-link" href="#6.4-Limitations">¶</a></h3><p>The biggest limitations come from the design itself. All the results describe patterns across neighbourhoods [18], and none of them measures what living in social housing does to a person. Cause and effect can also run both ways: because social housing is allocated by need, poor health can <em>lead to</em> an area having more social housing. Adjusting for other factors and comparing areas over time reduce this problem but can't remove it. Even my main explanation depends on comparisons the data can't make, such as how the same households would fare in insecure private renting, overcrowding or homelessness. It is a likely explanation, not a proven one.</p>
+<p>There are also limits in how things were measured. Amsterdam's and New York's neighbourhood health figures are estimates, so for those cities adjusted results describe only population make-up. The survey checks cover few areas (42 and 22), so their results are uncertain. London has no small-area data on obesity, exercise or mental health, so it answers RQ1 for general health only. London's main income measure is itself an estimate, and the stronger alternatives either reduce the link a little (education and jobs) or go too far (the income-deprivation measure). Most importantly, housing conditions aren't measured at all. Damp, mould and repair backlogs are probably the most direct way housing affects health, but no city measures them consistently, so very different homes are reduced to a single "share".</p>
+<p>Area size, definitions and timing add further caveats. London's areas are larger than many estates, so clustering at the scale of a single estate can't be seen, and area sizes differ between cities [19]. Social renting in London, housing-corporation homes in Amsterdam and public housing in New York aren't the same thing, and the income and minority measures differ too. London's 2021 Census and the 2022 Dutch and US surveys took place during or soon after COVID-19, although London's 2011 result (0.43) suggests this doesn't drive the main finding. And the change-over-time question covers London only.</p>
+<p>Finally, there is the question of who and what the data leave out. Tenants' own views are missing entirely: there is no data on how residents experience their homes or what they value, such as security, affordability or belonging. Several groups are under-counted or absent: people without a stable home; people in care homes and other institutions, whom the Amsterdam and New York estimates leave out by design; people whom phone and online health surveys struggle to reach; residents of the smallest neighbourhoods, which the analysis excludes; children, outside London; and, most importantly, <strong>people who need social housing but are still waiting for it</strong>. The measures themselves also carry particular values. Health is defined by a short list of problems chosen by government agencies (poor self-rated health, obesity based on body mass index, inactivity and distress), and people are sorted into official ethnic and migration categories, including a Dutch "non-Western" label that Statistics Netherlands has since stopped using. And three wealthy, Western cities with good data don't represent most of the world's social housing, or places without open data.</p>
+<p>Because the measures capture problems rather than benefits, the results are best read as evidence about who is housed where and how agencies measure health. They are not a verdict on social housing or on the communities who live in it.</p>
+<h3 id="6.5-Future-research">6.5 Future research<a class="anchor-link" href="#6.5-Future-research">¶</a></h3><p>The most valuable next step would be data on individual people over time. Linked records such as the Office for National Statistics (ONS) Longitudinal Study in England, or Statistics Netherlands' secure data, are available to approved researchers. They could follow people before and after they move into social housing, and finally separate "who gets social housing" from any effect of the housing itself.</p>
+<p>Adding data on housing conditions (damp, mould, repairs and building age) would test the route this study can't see; possible sources include the New York City Housing Authority's (NYCHA's) building condition assessments and the English Housing Survey. Data for smaller areas, at the scale of single estates or developments, would show whether clustering matters at that level. Better direct health data would help too: survey results for more and smaller areas would let Amsterdam and New York answer the adjusted question, and so would estimates built <em>without</em> housing and related factors as inputs.</p>
+<p>Policy changes offer natural experiments. New York's transfers of public housing to private management and London's estate redevelopments happen at known dates, which could support stronger before-and-after studies. As someone suggested after my presentation (Section 4.8), adding another city would test whether London's pattern is unusual. To help with the inconclusive results, though, that city would need to publish <strong>directly measured</strong> small-area health data, from a census or a large local survey, rather than model estimates. A few planned analyses also remain: the bike-lane test, other New York housing measures, and checks with larger areas.</p>
+<p>Most of all, future work should treat tenants as partners. Interviews and research done <em>with</em> tenants and tenant organisations could define what "health" and "good housing" mean to the people affected, and test whether official measures capture it.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=10f4f243">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8926a0f3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><a id="reflection"></a></p>
-<h2 id="7.-Reflection:-Human-Centred-Data-Science-in-Practice">7. Reflection: Human-Centred Data Science in Practice<a class="anchor-link" href="#7.-Reflection:-Human-Centred-Data-Science-in-Practice">¶</a></h2><p>Human-centred data science asks analysts to remember that data are produced by people, about people, and that analyses affect people [26]. Looking back, these ideas shaped every stage of this project. Sometimes they were deliberate choices; sometimes they were course corrections.</p>
-<p><strong>Choosing the question.</strong> I started, in my first proposal, with a hopeful hypothesis: neighbourhoods with more public housing would be healthier. Reading about how social housing has come to serve the poorest households [7, 8] made me realise that a simple comparison would mostly measure <em>who social housing is for</em>. Reporting it carelessly could feed the "unhealthy estates" story that tenants already face. So I split the hypothesis into "raw" and "adjusted" versions. I designed the step-by-step models to make this visible, and I wrote down in advance what would prove each hypothesis wrong. Classmates pointed out that US data would be hard to find and that comparing cities needs care. That pushed me towards New York's richer data and towards comparing neighbourhoods within each city rather than ranking cities. Later feedback (Section 4.8) shaped the project too. A feedback session asked for a clear overview of the confounding variables and of how to rerun the study, which made the work easier for others to check. A question after my presentation, whether concentration itself causes worse health, was one the RQ3 analysis could answer directly.</p>
-<p><strong>Understanding where the data came from.</strong> The most important finding of the project came from asking how the data were made. New York's "no link" result looked clean, and I could have reported it and moved on. But my plan had flagged that the American and Dutch health numbers are model estimates. The first results also looked suspicious: the population and income factors alone explained up to 92% of the differences in "health" between neighbourhoods. Reading the method documents showed that the Dutch model uses home ownership itself as an input [23], and the American model uses the same population factors I was adjusting for [13, 14]. Treating datasets as things with a history, rather than as neutral measurements [28], changed what I could claim. Amsterdam's adjusted result became "inconclusive" instead of a finding. New York's result was accepted only once a direct survey pointed the same way.</p>
-<p><strong>Who is counted and who is missing.</strong> Thinking about who is absent from the data [27] changed both the methods and the write-up:</p>
-<ul>
-<li>I marked excluded areas instead of deleting them, and reported the share of <em>people</em> excluded, not just the number of areas.</li>
-<li>I weighted areas by population so that each resident counts equally.</li>
-<li>In the limitations (Section 6.4), I named who the data cannot see: people waiting for social housing, people without a stable home, people in institutions, and tenants' own views of their homes.</li>
-</ul>
-<p>That list is the clearest statement of what this study cannot say. It is why the conclusion is about how housing is allocated and how health is measured, not a verdict on social housing.</p>
-<p><strong>Avoiding harm to the people described.</strong> Several decisions were made specifically to avoid stigmatising social-housing communities:</p>
-<ul>
-<li>results before and after adjustment are always shown together;</li>
-<li>findings describe neighbourhoods, never residents;</li>
-<li>patterns are explained through how housing is allocated, not through people's behaviour;</li>
-<li>the maps show where social housing is, never which neighbourhoods are "worst".</li>
-</ul>
-<p>I also chose not to build neighbourhood health rankings at all, even though the data would have allowed it, because a ranking is easy to take out of context.</p>
-<p><strong>Respecting data owners and terms of use.</strong> All the data are public, but "public" does not always mean "free to share". I checked each source's licence. The City of Amsterdam's district health figures have no stated licence, so the repository does not include them, or a file built from them. Instead, it includes a script that downloads them from the city. The same applies to a New York dataset under restrictive terms that I ended up not using.</p>
-<p><strong>Openness and accountability.</strong> The project is built so that someone else can check every step:</p>
-<ul>
-<li>the original files are kept unchanged;</li>
-<li>every cleaning change is recorded in the data itself;</li>
-<li>software versions are fixed;</li>
-<li>every table and figure in this report is regenerated from code.</li>
-</ul>
-<p>Where the work departed from the plan, Section 4.7 says so and explains why, including analyses I planned but did not do.</p>
-<p>I used an AI assistant throughout the project, for research, code and writing (Section 4.6 lists exactly what for). I treated its output as something to check, not something to trust. Claims about how the health data are made are cited to original sources, the results come from scripts anyone can rerun, and Appendix B re-checks the main result inside this notebook. I also had a separate AI review pass check the documents against the results files, which caught several numbers and claims I then corrected.</p>
-<p><strong>What I would do differently.</strong> The biggest gap is that the people this study is about had no voice in it. Every measure came from a government agency's idea of health and housing. If I continued this work, I would start by talking with tenant organisations about what they would want such a study to show and how it might be used, before choosing measures. I would also check how the health data were made <em>before</em> running the main analysis rather than after. That would have saved time and focused the design earlier.</p>
+<h2 id="7.-Reflection:-Human-Centred-Data-Science-in-Practice">7. Reflection: Human-Centred Data Science in Practice<a class="anchor-link" href="#7.-Reflection:-Human-Centred-Data-Science-in-Practice">¶</a></h2><p>Human-centred data science asks analysts to remember that data are produced by people, about people, and that analyses affect people [26]. Looking back, those ideas shaped every stage of this project, sometimes as deliberate choices and sometimes as course corrections.</p>
+<p><strong>Choosing the question.</strong> My first proposal started from a hopeful hypothesis: neighbourhoods with more public housing would be healthier. Reading about how social housing has come to serve the poorest households [7, 8] made me realise that a simple comparison would mostly measure <em>who social housing is for</em>, and that reporting it carelessly could feed the "unhealthy estates" story tenants already face. So I split the hypothesis into "raw" and "adjusted" versions, designed the step-by-step models to make the difference visible, and wrote down in advance what would prove each hypothesis wrong. Classmates pointed out that US data would be hard to find and that comparing cities needs care, which pushed me towards New York's richer data and towards comparing neighbourhoods within cities rather than ranking cities. Later feedback mattered too (Section 4.8). The feedback session asked for a clear overview of the confounding variables and of how to rerun the study, which made the work easier for others to check. And a question after my presentation, whether concentration itself causes worse health, turned out to be one that the RQ3 analysis could answer directly.</p>
+<p><strong>Understanding where the data came from.</strong> The most important finding of the project came from asking how the data were made. New York's "no link" result looked clean, and I could easily have reported it and moved on. But my plan had flagged that the American and Dutch health figures were model estimates, and the first results looked suspicious: population and income factors alone explained up to 92% of the differences in "health" between neighbourhoods. Reading the method documents showed that the Dutch model uses home ownership itself as an input [23], and that the American model uses the same population factors I was adjusting for [13, 14]. Treating datasets as things with a history, rather than as neutral measurements [28], changed what I could claim. Amsterdam's adjusted result became "inconclusive" instead of a finding, and I only accepted New York's result once a direct survey pointed the same way.</p>
+<p><strong>Who is counted and who is missing.</strong> Thinking about who is absent from the data [27] changed both the methods and the write-up. I marked excluded areas instead of deleting them, and reported the share of <em>people</em> excluded, not just the number of areas. I weighted areas by population so that every resident counts equally. And in the limitations (Section 6.4), I named who the data can't see: people waiting for social housing, people without a stable home, people in institutions, and tenants' own views of their homes. That list is the clearest statement of what this study can't say, and it is why my conclusion is about how housing is allocated and how health is measured, rather than a verdict on social housing.</p>
+<p><strong>Avoiding harm to the people described.</strong> Several decisions were made specifically to avoid stigmatising social-housing communities. Results before and after adjustment always appear together, findings describe neighbourhoods rather than residents, patterns are explained through allocation rather than behaviour, and the maps show where social housing is, never which neighbourhoods are "worst". I also chose not to build neighbourhood health rankings at all, even though the data would have allowed it, because a ranking is so easy to take out of context.</p>
+<p><strong>Respecting data owners.</strong> All the data are public, but "public" doesn't always mean "free to share". When I checked each licence, I found that the City of Amsterdam's district health figures had none stated, so the repository doesn't include them or anything built from them; a script downloads them from the city instead. The same goes for a New York dataset under restrictive terms that I ended up not using.</p>
+<p><strong>Openness and accountability.</strong> I built the project so that someone else can check every step. The original files are kept unchanged, every cleaning change is recorded in the data, software versions are fixed, and every table and figure in this report is regenerated from code. Where the work departed from the plan, Section 4.7 says so and explains why, including analyses I planned but didn't do. I used an AI assistant throughout, for research, code and writing (Section 4.6 sets out exactly what for), and I treated its output as something to check rather than trust. Claims about how the data are made are cited to original sources, the results come from scripts anyone can rerun, and Appendix B re-checks the main results inside this notebook. I also had a separate AI review check the documents against the results files, which caught several numbers and claims that I then corrected.</p>
+<p><strong>What I would do differently.</strong> The biggest gap is that the people this study is about had no voice in it. Every measure came from a government agency's idea of health and housing. If I continued this work, I would start by talking with tenant organisations about what they'd want a study like this to show and how it might be used, before choosing any measures. I'd also check how the health data were made <em>before</em> running the main analysis rather than after. That would have saved time and focused the design much earlier.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9f9f8669">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e13f8c36">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><a id="conclusion"></a></p>
-<h2 id="8.-Conclusion">8. Conclusion<a class="anchor-link" href="#8.-Conclusion">¶</a></h2><p>This study asked three questions about London, Amsterdam and New York City:</p>
-<ul>
-<li><strong>RQ1:</strong> do neighbourhoods with more social housing have worse health, once their residents' characteristics are accounted for?</li>
-<li><strong>RQ2:</strong> did health change where social housing changed?</li>
-<li><strong>RQ3:</strong> does clustered social housing differ from spread-out social housing?</li>
-</ul>
-<p><strong>What I found:</strong></p>
-<ul>
-<li><strong>RQ1.</strong> Before adjustment, neighbourhoods with more social housing have worse health in every city and on every measure: <strong>the "raw" hypothesis is supported</strong>. After adjustment, the answer depends on the city, and just as much on how health is measured. <strong>The "adjusted" hypothesis is contradicted in London, supported in New York and inconclusive in Amsterdam:</strong><ul>
-<li>in <strong>London</strong>, where health is counted directly, the link remains (about 0.5 on the common scale) through every check;</li>
-<li>in <strong>New York</strong>, the link is about zero, and survey data for 42 large areas also show no clear link;</li>
-<li>in <strong>Amsterdam</strong>, the estimated health data cannot answer the question, and the survey data cover too few areas to.</li>
-</ul>
-</li>
-<li><strong>RQ2. H2 is partly supported.</strong> In London, health changed along with the share of social housing. The link was small in everyday terms but not zero, and the same size as in the single-year comparison, so fixed features of places do not explain it.</li>
-<li><strong>RQ3. H3 is not supported in London.</strong> Clustering brought no extra health penalty. Amsterdam's social housing is the most spread out, but its data cannot show whether that helps.</li>
-</ul>
-<p>Taken together, the evidence is most consistent with social housing <strong>being home to people with greater health needs</strong>, though neighbourhood data cannot rule out some effect of the housing itself. The evidence does not support the idea that clustering social housing makes neighbourhoods less healthy.</p>
-<p><strong>What this study shows about human-centred data science.</strong> The same neighbourhood statistic can either stigmatise a community or direct help towards it, depending on how carefully it is read. Three lessons stand out:</p>
-<ol>
-<li><strong>Ask how the data were made.</strong> Here, the standard neighbourhood health data in two of the three cities turned out to be partly built from the very factors being adjusted for. This nearly led to a confident but unsupported conclusion.</li>
-<li><strong>Say what the data cannot see.</strong> People waiting for housing, the condition of the homes, and tenants' own experiences are all missing from these datasets. That limits what any conclusion can claim.</li>
-<li><strong>Design the analysis around the people it describes.</strong> Choices about wording, maps, rankings and data sharing are not just presentation details. They are part of whether an analysis helps or harms.</li>
-</ol>
+<h2 id="8.-Conclusion">8. Conclusion<a class="anchor-link" href="#8.-Conclusion">¶</a></h2><p>This study asked three questions about London, Amsterdam and New York City: whether neighbourhoods with more social housing have worse health once their residents' characteristics are accounted for (RQ1); whether health changed where social housing changed (RQ2); and whether clustered social housing differs from spread-out social housing (RQ3).</p>
+<p>For <strong>RQ1</strong>, neighbourhoods with more social housing have worse health in every city and on every measure before adjustment, so <strong>the "raw" hypothesis is supported</strong>. After adjustment, the answer depends on the city, and just as much on how health is measured: <strong>the "adjusted" hypothesis is contradicted in London, supported in New York and inconclusive in Amsterdam.</strong> In London, where health is counted directly, the link remains (about 0.5 on the common scale) through every check. In New York, the link is about zero, and survey data for 42 large areas also show no clear link. In Amsterdam, the estimated health data can't answer the question, and the survey data cover too few areas to do so.</p>
+<p>For <strong>RQ2, H2 is partly supported.</strong> In London, health changed along with the share of social housing. The link was small in everyday terms but not zero, and the same size as in the single-year comparison, so fixed features of places don't explain it.</p>
+<p>For <strong>RQ3, H3 is not supported in London</strong>, where clustering brought no extra health penalty. Amsterdam's social housing is the most spread out, but its data can't show whether that helps.</p>
+<p>Taken together, the evidence is most consistent with social housing <strong>being home to people with greater health needs</strong>, although neighbourhood data can't rule out some effect of the housing itself. It doesn't support the idea that clustering social housing makes neighbourhoods less healthy.</p>
+<p><strong>What this study shows about human-centred data science.</strong> The same neighbourhood statistic can stigmatise a community or direct help towards it, depending on how carefully it is read. Three lessons stand out for me. The first is to ask how the data were made. Here, the standard neighbourhood health data in two of the three cities turned out to be partly built from the very factors I was adjusting for, which nearly led me to a confident but unsupported conclusion. The second is to say what the data can't see. People waiting for housing, the condition of the homes and tenants' own experiences are all missing from these datasets, and that limits what any conclusion can claim. The third is to design the analysis around the people it describes. Choices about wording, maps, rankings and data sharing aren't just presentation details; they are part of whether an analysis helps or harms.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=85764976">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=76774302">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9745,17 +9463,17 @@ HCDE 410: Human-Centered Data Science (final project)<br/>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=33dc9d4b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e76ea3f0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><a id="appendix-a"></a></p>
-<h2 id="Appendix-A:-How-to-reproduce-this-study">Appendix A: How to reproduce this study<a class="anchor-link" href="#Appendix-A:-How-to-reproduce-this-study">¶</a></h2><p>The README in the repository has full setup instructions. In short, from the main project folder (Python 3.11 or newer; tested on 3.13.7):</p>
+<h2 id="Appendix-A:-How-to-reproduce-this-study">Appendix A: How to reproduce this study<a class="anchor-link" href="#Appendix-A:-How-to-reproduce-this-study">¶</a></h2><p>The README has full setup instructions. In short, from the main project folder (Python 3.11 or newer; tested on 3.13.7):</p>
 <pre><code>pip install -r requirements.txt
 python scripts/fetch_excluded_data.py --only bbga   # downloads data that can't be shared in the repository (needed for the Amsterdam survey check)
 </code></pre>
-<p>Then run the scripts in this order. Each step uses only the data and the outputs of earlier steps:</p>
+<p>Then run the scripts in this order. Each one uses only the data and the outputs of earlier steps:</p>
 <table>
 <thead>
 <tr>
@@ -9840,23 +9558,23 @@ python scripts/fetch_excluded_data.py --only bbga   # downloads data that can't 
 </tr>
 </tbody>
 </table>
-<p>All results are saved in the repository, so you can also rerun just this notebook (in Jupyter: <strong>Restart Kernel and Run All</strong>, from the main project folder) without rerunning the analysis. Steps that involve randomness use a fixed starting value ("seed"), so they give the same results every time.</p>
-<p><strong>Data:</strong> the original downloads are in <code>data/raw/</code> (by city). The cleaned, combined dataset is <code>data/processed/housing_health_combined.csv</code> (or <code>.xlsx</code>). Every column is explained in <code>data/data_dictionary.csv</code>, and every source is listed in <code>data/sources.csv</code>.</p>
+<p>Because all the results are saved in the repository, you can also rerun just this notebook (in Jupyter: <strong>Restart Kernel and Run All</strong>, from the main project folder) without redoing the analysis. Steps that involve randomness use a fixed starting value (a "seed"), so they give the same results every time.</p>
+<p><strong>Data:</strong> the original downloads are in <code>data/raw/</code>, sorted by city. The cleaned, combined dataset is <code>data/processed/housing_health_combined.csv</code> (or <code>.xlsx</code>). Every column is explained in <code>data/data_dictionary.csv</code>, and every source is listed in <code>data/sources.csv</code>.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=22d00bc1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0f770964">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><a id="appendix-b"></a></p>
-<h2 id="Appendix-B:-Re-checking-the-main-result-in-this-notebook">Appendix B: Re-checking the main result in this notebook<a class="anchor-link" href="#Appendix-B:-Re-checking-the-main-result-in-this-notebook">¶</a></h2><p>So that anyone can check the central result without running the whole analysis, the code below recalculates the main RQ1 results for poor general health (Model 0 and Model 2) directly from the combined dataset. It uses exactly the same method as <code>scripts/rq1_regressions.py</code> (described in Appendix C), then compares the results with the saved ones. If they do not match, the code stops with an error.</p>
+<h2 id="Appendix-B:-Re-checking-the-main-result-in-this-notebook">Appendix B: Re-checking the main result in this notebook<a class="anchor-link" href="#Appendix-B:-Re-checking-the-main-result-in-this-notebook">¶</a></h2><p>To let anyone check the central result without running the whole analysis, the code below recalculates the main RQ1 results for poor general health (Model 0 and Model 2) straight from the combined dataset, using exactly the same method as <code>scripts/rq1_regressions.py</code> (described in Appendix C). It then compares them with the saved results, and stops with an error if they don't match.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=29c403e8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=a13cbbe3">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -9977,16 +9695,16 @@ python scripts/fetch_excluded_data.py --only bbga   # downloads data that can't 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=917a2374">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=69821174">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The text of this report types some numbers by hand. The code below checks the main ones against the result files, so the text cannot quietly drift away from the results. If any number no longer matches, it stops with an error.</p>
+<p>Some numbers in the report's text are typed by hand, so the code below checks the main ones against the result files. That way the text can't quietly drift away from the results: if any number stops matching, the code stops with an error.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=1eed724f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=43c011cf">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -10128,7 +9846,7 @@ python scripts/fetch_excluded_data.py --only bbga   # downloads data that can't 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7bee1d83">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=93f82cbc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10170,7 +9888,7 @@ python scripts/fetch_excluded_data.py --only bbga   # downloads data that can't 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5d4d2f11">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0145e26c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
